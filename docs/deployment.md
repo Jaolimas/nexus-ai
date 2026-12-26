@@ -7,7 +7,7 @@ Este guia coloca a NEXUS em um servidor, com HTTPS. Há dois usos:
 
 Não use o mesmo servidor e o mesmo banco para os dois.
 
-> A composição ainda não foi executada em um servidor real. O CI a constrói e abre a cada mudança enviada ao GitHub. Confira se ele passou antes do primeiro deploy.
+> A composição rodou no CI em 26/12/2026, com HTTPS, backup e restauração, mas ainda não em um servidor definitivo. O CI a constrói e abre a cada mudança enviada ao GitHub. Confira se ele passou antes do primeiro deploy.
 
 ## Antes de começar
 

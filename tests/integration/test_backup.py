@@ -33,7 +33,10 @@ def _databases(settings: Settings) -> set[str]:
 
 
 def test_a_copy_restores_with_every_row(
-    server: backup.Server, settings: Settings, tmp_path: Path
+    server: backup.Server,
+    settings: Settings,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     exports = tmp_path / "exports"
     exports.mkdir()
@@ -44,9 +47,19 @@ def test_a_copy_restores_with_every_row(
     assert manifest["tables"]["public.agents"] == 47
     assert copy.with_suffix(".files.tar.gz").is_file()
 
-    before = _databases(settings)
+    # Outros testes criam e apagam bancos ao mesmo tempo, então confere só o desta restauração.
+    restored: list[str] = []
+    counts = server.counts
+
+    def spy(database: str) -> dict[str, int]:
+        assert database in _databases(settings)
+        restored.append(database)
+        return counts(database)
+
+    monkeypatch.setattr(server, "counts", spy)
     assert backup.check(server, copy.parent) == len(manifest["tables"])
-    assert _databases(settings) == before
+    assert len(restored) == 1
+    assert restored[0] not in _databases(settings)
 
 
 def test_a_changed_copy_is_refused(server: backup.Server, tmp_path: Path) -> None:

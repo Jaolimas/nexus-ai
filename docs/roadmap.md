@@ -99,8 +99,8 @@ A especificação pede validar o ciclo completo com dez agentes antes de cadastr
 
 ## Ressalvas da Sprint 10
 
-- Nada foi publicado. Faltam servidor, domínio e, para a empresa, uma chave da API.
-- As imagens, o Compose de produção e o Caddyfile não rodaram na máquina de desenvolvimento, que não tem Docker. O que a imagem da API copia foi montado em uma pasta, com as mesmas dependências, e a API abriu a partir dela. O CI constrói e abre a composição inteira, mas ainda não rodou, porque o projeto não está no GitHub.
+- O código está em um repositório privado no GitHub, e a demonstração não está na internet. Faltam servidor, domínio e, para a empresa, uma chave da API.
+- As imagens, o Compose de produção e o Caddyfile rodaram no CI em 26/12/2026: demonstração e empresa abriram com HTTPS, e o backup foi restaurado. Eles ainda não rodaram em um servidor definitivo nem na máquina de desenvolvimento, que não tem Docker.
 - O segundo fator foi testado com códigos calculados no navegador, não com um celular.
 - O vídeo de demonstração não foi gravado. Há um [roteiro](demo-script.md).
 - Não houve novas avaliações com o Claude de verdade. Continuam sem avaliação 37 agentes e sete workflows.

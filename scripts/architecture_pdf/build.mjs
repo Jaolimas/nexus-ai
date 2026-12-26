@@ -37,7 +37,7 @@ add(
   </div>
   <div class="grid two">
     ${card("O que está pronto", list(["As dez sprints da especificação foram construídas.", "47 agentes, 30 skills, 8 workflows e 10 fontes externas.", "Demonstração local com empresa fictícia, só para leitura e sem custo de IA.", "Arquivos para publicar em um servidor, com HTTPS e backup."]))}
-    ${card("O que ainda não foi provado", list(["Só 10 dos 47 agentes e 1 dos 8 workflows foram avaliados com o Claude de verdade.", "Nada foi publicado. A composição do servidor ainda não rodou.", "E-mail e canal de mensagens foram testados só com servidores de teste.", "Ninguém de fora testou a segurança."]), "caution")}
+    ${card("O que ainda não foi provado", list(["Só 10 dos 47 agentes e 1 dos 8 workflows foram avaliados com o Claude de verdade.", "A demonstração não está na internet. A instalação só rodou no servidor de testes do GitHub.", "E-mail e canal de mensagens foram testados só com servidores de teste.", "Ninguém de fora testou a segurança."]), "caution")}
   </div>
   <p class="muted small">As telas deste documento são da demonstração. A empresa, as pessoas e os pedidos são fictícios. As respostas foram escritas pelo Claude nos testes do projeto, com as datas ajustadas.</p>`,
 );
@@ -910,7 +910,7 @@ add(
     ${card("Demonstração pública", "<p>A empresa fictícia, só para leitura, sem IA e sem custo de API. É a opção para o portfólio. Precisa de um servidor Linux com cerca de 2 GB de memória e de um domínio.</p>")}
     ${card("Sua empresa", "<p>Com os agentes trabalhando. Precisa de cerca de 4 GB, de um domínio e de uma chave da API do Claude, cobrada à parte da assinatura. O login do Claude Code é recusado em produção.</p>")}
   </div>
-  <p class="muted">Esta composição ainda não rodou. O computador usado no projeto não tem Docker, e o teste automático só roda quando o código estiver no GitHub. Um servidor também é um ponto único de falha: se ele parar, a NEXUS para.</p>`,
+  <p class="muted">Esta composição rodou em 26/12/2026 no servidor de testes do GitHub, com HTTPS, backup e restauração. Em um servidor definitivo, ainda não. Um servidor também é um ponto único de falha: se ele parar, a NEXUS para.</p>`,
 );
 
 add(
@@ -961,7 +961,7 @@ add(
   "O que falta ou é limitado",
   "Nada disto impede usar a demonstração. Vale conhecer antes de mostrar o projeto ou usá-lo com dados reais.",
   `<div class="grid two">
-    ${card("Sem prova real", list(["37 agentes e 7 workflows não foram avaliados com o Claude de verdade.", "Dentro de uma missão, a pausa por aprovação só foi testada com respostas roteirizadas.", "E-mail, Discord, Slack e Langfuse só rodaram com servidores de teste.", "O servidor, os contêineres e o teste automático nunca rodaram.", "O segundo fator não foi usado com um celular."]))}
+    ${card("Sem prova real", list(["37 agentes e 7 workflows não foram avaliados com o Claude de verdade.", "Dentro de uma missão, a pausa por aprovação só foi testada com respostas roteirizadas.", "E-mail, Discord, Slack e Langfuse só rodaram com servidores de teste.", "A instalação só rodou no GitHub, nunca em um servidor definitivo.", "O segundo fator não foi usado com um celular."]))}
     ${card("Limites de uso", list(["Só uma missão por vez em cada empresa.", "Relatórios saem apenas em Markdown.", "PDFs digitalizados são recusados, porque não há leitura de imagem.", "O aviso de aprovação não chega por e-mail nem no celular.", "Os cargos não podem ser editados pela tela."]))}
     ${card("Limites da IA", list(["A revisão é feita por outra IA. Ela acha falhas, mas não garante que a resposta esteja certa.", "As skills acham números sem origem, mas não um número certo usado no lugar errado.", "A precisão dos fatos não é medida."]))}
     ${card("Limites de operação", list(["Um servidor é um ponto único de falha.", "O backup fica no mesmo servidor. A cópia para fora é manual.", "Não há alerta quando algo falha.", "Ninguém de fora testou a segurança."]))}
