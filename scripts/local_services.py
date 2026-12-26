@@ -17,10 +17,18 @@ PG_PORT = 55432
 REDIS_PORT = 56379
 DATABASE = "nexus"
 USER = "nexus"
+# O pacote do PostgreSQL para Windows não traz esta biblioteca. Veja a decisão 0017.
+WINDOWS_LIBRARIES = Path(__file__).resolve().parent / "windows" / "bin"
 
 
 def local_dir() -> Path:
     return Path(os.environ.get("NEXUS_LOCAL_DIR") or Path.home() / ".nexus-ai")
+
+
+def library_environment() -> dict[str, str]:
+    if sys.platform != "win32":
+        return dict(os.environ)
+    return {**os.environ, "PATH": f"{WINDOWS_LIBRARIES}{os.pathsep}{os.environ.get('PATH', '')}"}
 
 
 def is_listening(port: int) -> bool:
@@ -75,6 +83,7 @@ class LocalPostgres:
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
+            env=library_environment(),
             check=False,
         ).returncode
 

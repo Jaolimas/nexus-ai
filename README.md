@@ -4,12 +4,7 @@ Uma empresa virtual operada por 47 agentes de IA em 10 departamentos, com aprova
 
 ![Dashboard da demonstração, com a caixa de pedido no topo e os agentes por departamento](docs/images/dashboard.jpg)
 
-A imagem é da demonstração, com dados fictícios. Para abri-la no seu computador, sem IA e sem conta:
-
-```powershell
-npm run setup
-npm run demo
-```
+A imagem é da demonstração, com dados fictícios. Ela abre no seu computador sem IA e sem conta: veja [Instalar no Windows](#instalar-no-windows).
 
 **Estado atual: as dez sprints da especificação estão construídas.** A publicação em um servidor está pronta, mas ainda não foi feita.
 
@@ -31,9 +26,23 @@ Só 10 dos 47 agentes e um dos oito workflows foram avaliados com o Claude de ve
 | [Arquitetura ilustrada, em PDF](arquitetura/NEXUS-AI-Arquitetura.pdf) | Cada aba, cada fluxo e o que falta decidir, com imagens |
 | [Arquitetura](docs/architecture/overview.md) e [decisões](docs/architecture/decisions/) | Como funciona e por quê |
 
-## Iniciar
+## Instalar no Windows
 
-Requisitos: Python 3.12 ou 3.13, Node.js 22.22 ou mais recente (LTS), e o uv (`python -m pip install --user uv`).
+Não é preciso digitar comandos para instalar:
+
+1. Baixe o [ZIP do projeto](https://github.com/Jaolimas/nexus-ai/archive/refs/heads/main.zip) e escolha **Extrair tudo**.
+2. Na pasta extraída, dê dois cliques em **Instalar-NEXUS.cmd**. Se faltar o Node.js ou o uv, ele pergunta antes de instalar.
+3. Use os atalhos criados na área de trabalho. Os dois ligam tudo e abrem o navegador:
+   - **NEXUS AI (demonstração):** empresa fictícia, só leitura, sem conta e sem IA.
+   - **NEXUS AI:** a sua empresa. Na primeira vez, a janela pede nome, e-mail e senha. Para os agentes trabalharem, [ative a IA](#ativar-a-ia) com a sua própria conta.
+
+Deixe a janela preta aberta enquanto usa. Para fechar a NEXUS, aperte **Ctrl+C** nela. Se mover a pasta, rode o instalador de novo.
+
+O Windows pode avisar que o arquivo veio da internet, porque ele não tem assinatura digital paga. O conteúdo está em [Instalar-NEXUS.cmd](Instalar-NEXUS.cmd) e [nexus.ps1](scripts/windows/nexus.ps1), para você conferir antes.
+
+## Iniciar por comandos
+
+Para desenvolver, ou em macOS e Linux. Requisitos: Python 3.12 ou 3.13, Node.js 22.22 ou mais recente (LTS), e o uv (`python -m pip install --user uv`).
 
 ```powershell
 npm run setup

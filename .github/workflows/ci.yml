@@ -43,6 +43,38 @@ jobs:
       - run: npm run build -w apps/web
       - run: npm audit --audit-level=high
 
+  # Um Windows limpo, do instalador à demonstração aberta, como faria quem baixa o projeto.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar
+        run: |
+          .\Instalar-NEXUS.cmd -Yes
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $links = Get-ChildItem ([Environment]::GetFolderPath("Desktop")) -Filter "NEXUS AI*.lnk"
+          if (@($links).Count -ne 2) { throw "Faltam atalhos na área de trabalho." }
+      - name: Abrir a demonstração
+        run: |
+          # Sem o Git no caminho, como em um computador comum.
+          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot;$(Split-Path (Get-Command node).Source)"
+          $launcher = "-NoProfile -ExecutionPolicy Bypass -File scripts\windows\nexus.ps1 -Yes -Action demo"
+          Start-Process powershell.exe $launcher -RedirectStandardOutput demo.log -RedirectStandardError demo-erros.log
+          foreach ($attempt in 1..60) {
+            try {
+              $options = Invoke-RestMethod http://127.0.0.1:8000/api/v1/auth/options -TimeoutSec 5
+              $page = Invoke-WebRequest http://localhost:3000/login -UseBasicParsing -TimeoutSec 60
+              if ($options.demo -and $page.StatusCode -eq 200) { "A demonstração abriu."; exit 0 }
+            }
+            catch { Start-Sleep 3 }
+          }
+          Get-Content demo.log, demo-erros.log -Tail 60
+          exit 1
+
   # A mesma composição da produção, com um certificado local.
   deploy:
     runs-on: ubuntu-latest

@@ -3,6 +3,7 @@
 Se o .env aponta para as portas do modo sem Docker, inicia PostgreSQL e Redis locais.
 Caso contrário, usa o que o .env indicar (por exemplo, o docker-compose.yml).
 Com --demo, abre a empresa fictícia em um banco separado, só para leitura e sem IA.
+Com --open, pede a primeira conta, se faltar, e abre o navegador quando tudo estiver pronto.
 """
 
 import os
@@ -10,7 +11,9 @@ import secrets
 import subprocess
 import sys
 import time
+import webbrowser
 from pathlib import Path
+from typing import TYPE_CHECKING
 from urllib.parse import urlsplit
 
 from scripts.local_services import (
@@ -21,6 +24,9 @@ from scripts.local_services import (
     local_dir,
     start_redis_emulator,
 )
+
+if TYPE_CHECKING:
+    from backend.core.config import Settings
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / ".env"
@@ -107,10 +113,38 @@ def use_demo(postgres: LocalPostgres, folder: Path) -> None:
     )
 
 
+def has_account(settings: "Settings") -> bool:
+    from sqlalchemy import select
+
+    from backend.core.database import build_engine
+    from backend.identity.models import User
+
+    engine = build_engine(settings)
+    try:
+        with engine.connect() as connection:
+            return connection.execute(select(User.id).limit(1)).first() is not None
+    finally:
+        engine.dispose()
+
+
+def create_first_account() -> None:
+    print(
+        "\nPrimeira vez por aqui. Crie a sua conta. A senha não aparece enquanto você digita.\n",
+        flush=True,
+    )
+    command = [sys.executable, "-m", "backend.cli", "create-owner"]
+    for _ in range(5):
+        if subprocess.run(command, check=False).returncode == 0:
+            return
+        print("\nVamos tentar de novo.\n", flush=True)
+    raise SystemExit("A conta não foi criada. Abra a NEXUS de novo para tentar outra vez.")
+
+
 def main(argv: list[str] | None = None) -> int:
     from backend.core.config import get_settings
 
-    demo = "--demo" in (sys.argv[1:] if argv is None else argv)
+    options = sys.argv[1:] if argv is None else argv
+    demo, open_browser = "--demo" in options, "--open" in options
     os.chdir(ROOT)
     for port in (API_PORT, WEB_PORT):
         if is_listening(port):
@@ -144,6 +178,8 @@ def main(argv: list[str] | None = None) -> int:
         subprocess.run([sys.executable, "-m", "backend.cli", "sync-catalog"], check=True)
         if demo:
             subprocess.run([sys.executable, "-m", "backend.cli", "seed-demo"], check=True)
+        elif open_browser and not has_account(settings):
+            create_first_account()
 
         api = [sys.executable, "-m", "uvicorn", "apps.api.main:app"]
         api += ["--host", "127.0.0.1", "--port", str(API_PORT)]
@@ -158,6 +194,10 @@ def main(argv: list[str] | None = None) -> int:
         web = ["node", str(next_bin), "dev", "--hostname", "127.0.0.1", "--port", str(WEB_PORT)]
         processes.append(subprocess.Popen(web, cwd=web_dir))
         print(f"\nNEXUS AI: http://localhost:{WEB_PORT}  (Ctrl+C para parar)\n", flush=True)
+        while not is_listening(WEB_PORT) and processes[-1].poll() is None:
+            time.sleep(0.2)
+        if open_browser and is_listening(WEB_PORT):
+            webbrowser.open(f"http://localhost:{WEB_PORT}")
 
         while all(process.poll() is None for process in processes):
             time.sleep(0.5)
