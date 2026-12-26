@@ -1,0 +1,83 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "conversions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "from_stage": {
+            "type": "string"
+          },
+          "to_stage": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number"
+          },
+          "lost": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "from_stage",
+          "to_stage",
+          "percent",
+          "lost"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "overall_percent": {
+      "type": "number"
+    },
+    "weakest_step": {
+      "type": "string"
+    },
+    "current_revenue": {
+      "type": "number"
+    },
+    "customers_needed": {
+      "type": "integer"
+    },
+    "needed_by_stage": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "type": "string"
+          },
+          "needed": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "stage",
+          "needed"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "currency",
+    "conversions",
+    "overall_percent",
+    "weakest_step",
+    "current_revenue",
+    "customers_needed",
+    "needed_by_stage"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,72 @@
+code: supplier-evaluation
+version: 1
+name: Avaliação de fornecedores
+purpose: Compara propostas de fornecedores por custo, prazo, exigências e risco.
+deliverable: Comparação com a recomendação e o que confirmar antes de fechar. Nada é comprado.
+goal: Comparar os fornecedores abaixo e recomendar com qual negociar, sem assumir compromisso.
+reporter: EXEC-002
+inputs:
+  - id: need
+    label: O que você precisa comprar
+    hint: Item, quantidade, prazo e uso.
+    example: 500 caixas de papelão por mês, entrega em Campinas
+    long: true
+  - id: proposals
+    label: Propostas
+    hint: Preço, frete, prazo e pagamento de cada fornecedor. Pode citar documentos da base ou páginas.
+    example: "Alfa: R$ 2,10 a unidade, frete R$ 150, 7 dias, paga em 30. Beta: R$ 1,95, frete R$ 300, 15 dias, à vista."
+    long: true
+  - id: requirements
+    label: Exigências obrigatórias
+    hint: O que elimina um fornecedor.
+    example: Emitir nota fiscal e entregar em até 10 dias
+    required: false
+    long: true
+tasks:
+  - key: T1
+    title: Necessidade
+    agent: OPS-001
+    objective: Transforme o que a pessoa precisa em exigências e critérios que possam ser verificados, com o peso de cada um.
+    criteria:
+      - Exigências obrigatórias e critérios desejáveis estão separados.
+      - Nada foi acrescentado como obrigatório sem estar no pedido.
+  - key: T2
+    title: Comparação
+    agent: OPS-002
+    objective: Compare as propostas pelo custo total, prazo e condição de pagamento, com os critérios definidos na necessidade.
+    criteria:
+      - O custo total inclui frete e quantidade, com a conta.
+      - Quem falha em uma exigência está separado de quem precisa confirmar.
+    depends_on: [T1]
+  - key: T3
+    title: Conferência das exigências
+    agent: OPS-004
+    objective: Confira cada exigência obrigatória, fornecedor por fornecedor, com o trecho da proposta que a comprova.
+    criteria:
+      - Cada exigência tem resultado e evidência, ou está marcada como não verificada.
+    depends_on: [T1]
+  - key: T4
+    title: Riscos
+    agent: LEG-003
+    objective: Liste os riscos de escolher cada um dos fornecedores mais bem colocados e como reduzir os maiores.
+    criteria:
+      - Cada risco alto tem uma medida.
+      - A nota de chance diz em que se baseia.
+    depends_on: [T2]
+  - key: T5
+    title: Efeito no caixa
+    agent: FIN-001
+    objective: Mostre o efeito no caixa das melhores propostas, com o prazo de pagamento e a quantidade do pedido.
+    criteria:
+      - As contas usam só valores do pedido ou da comparação.
+      - Os dados que faltam estão listados.
+    depends_on: [T2]
+    required: false
+  - key: T6
+    title: Recomendação financeira
+    agent: EXEC-003
+    objective: Recomende com qual fornecedor negociar primeiro, o que pedir a ele e o que confirmar antes de fechar.
+    criteria:
+      - A recomendação considera custo, exigências e riscos já levantados.
+      - Diz o que faria mudar a recomendação.
+    depends_on: [T2, T3, T4]

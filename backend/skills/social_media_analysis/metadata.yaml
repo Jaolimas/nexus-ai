@@ -1,0 +1,9 @@
+id: social_media_analysis
+name: Análise de redes sociais
+version: 1
+category: marketing
+owner: MAR-003
+description: >-
+  Calcula o engajamento de publicações por formato e dia da semana, e destaca a melhor e a pior.
+permissions: []
+check_numbers: true

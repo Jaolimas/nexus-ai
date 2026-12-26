@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "file": {
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "python",
+        "javascript",
+        "typescript",
+        "sql",
+        "other"
+      ],
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "sources",
+    "file",
+    "language",
+    "code"
+  ],
+  "type": "object"
+}

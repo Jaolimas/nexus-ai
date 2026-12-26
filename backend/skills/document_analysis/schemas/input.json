@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "terms": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "terms"
+  ],
+  "type": "object"
+}

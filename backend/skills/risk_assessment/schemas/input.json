@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "risks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "probability": {
+            "type": "integer"
+          },
+          "impact": {
+            "type": "integer"
+          },
+          "mitigation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "residual_probability": {
+            "type": "integer"
+          },
+          "residual_impact": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "description",
+          "probability",
+          "impact",
+          "mitigation",
+          "residual_probability",
+          "residual_impact"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "risks"
+  ],
+  "type": "object"
+}

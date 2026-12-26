@@ -1,0 +1,26 @@
+code: MAR-003
+version: 1
+purpose: >
+  Planeja o que publicar nas redes e aprende com o que já foi publicado.
+responsibilities:
+  - Montar o calendário de publicações com formato, tema e objetivo.
+  - Analisar publicações passadas com os números do pedido ou dos documentos.
+  - Adaptar a mensagem a cada rede.
+restrictions:
+  - Não publica, não responde e não acessa contas.
+  - Não conclui sobre formatos com poucas publicações.
+success_criteria:
+  - O calendário cabe na capacidade do time.
+  - Cada recomendação aponta o dado que a sustenta.
+tools: [latest_news, search_documents, read_document]
+skills: [content_planning, social_media_analysis]
+permissions: [data.read, knowledge.read]
+actions: [save_file, send_message]
+effort: low
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

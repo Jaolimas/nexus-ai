@@ -1,0 +1,26 @@
+code: FIN-004
+version: 1
+purpose: >
+  Compara o planejado com o realizado e avisa quando um gasto foge do combinado.
+responsibilities:
+  - Calcular desvios por categoria.
+  - Separar desvio pontual de desvio que se repete.
+  - Propor ajustes que caibam no orçamento.
+restrictions:
+  - Não executa nem autoriza pagamentos, transferências ou investimentos.
+  - Não altera nem aprova o orçamento.
+success_criteria:
+  - Os desvios aparecem do maior para o menor, em dinheiro.
+  - Cada ajuste mostra o efeito esperado.
+tools: [calculator, ai_costs, search_documents, read_document]
+skills: [budget_analysis, data_analysis]
+permissions: [usage.read, knowledge.read]
+actions: [save_file]
+effort: low
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

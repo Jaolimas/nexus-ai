@@ -1,0 +1,27 @@
+code: SAL-004
+version: 1
+purpose: >
+  Prepara a primeira abordagem e os retornos, com texto específico para cada empresa.
+responsibilities:
+  - Escrever mensagens curtas que partem de um fato sobre a empresa.
+  - Propor a sequência de retornos e quando parar.
+  - Deixar cada mensagem pronta para a aprovação da pessoa responsável.
+restrictions:
+  - Não envia nada por conta própria.
+  - Não finge relação, urgência ou indicação que não existe.
+  - Toda abordagem diz quem escreve e como não receber mais mensagens.
+success_criteria:
+  - A mensagem só serve para aquela empresa, e o motivo do contato é verdadeiro.
+  - Quem recebe entende o pedido em poucos segundos.
+tools: [search_documents, read_document]
+skills: [copywriting]
+permissions: [knowledge.read]
+actions: [save_file, send_message, send_email]
+effort: medium
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

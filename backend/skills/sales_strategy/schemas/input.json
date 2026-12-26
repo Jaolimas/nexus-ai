@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "stages": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "count"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "revenue_target": {
+      "type": "number"
+    },
+    "average_ticket": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "sources",
+    "currency",
+    "stages",
+    "revenue_target",
+    "average_ticket"
+  ],
+  "type": "object"
+}

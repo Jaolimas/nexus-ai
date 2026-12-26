@@ -1,0 +1,34 @@
+{
+  "arguments": {
+    "title": "Blog da empresa",
+    "summary": "O blog cabe no orçamento se começar por um artigo.",
+    "sections": [
+      {
+        "heading": "Custo",
+        "statements": [
+          {
+            "text": "O orçamento é de US$ 40 por mês.",
+            "kind": "fact",
+            "sources": [
+              "pedido"
+            ]
+          },
+          {
+            "text": "Um artigo por semana deve caber nesse valor.",
+            "kind": "hypothesis",
+            "sources": []
+          }
+        ]
+      }
+    ],
+    "recommendations": [
+      "Publicar um artigo e medir o custo."
+    ],
+    "limitations": [
+      "Não há histórico de custo por artigo."
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Temos US$ 40 por mês para um blog."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "required_terms": [
+      "café"
+    ],
+    "forbidden_terms": [
+      "barato"
+    ],
+    "pieces": [
+      {
+        "name": "Título",
+        "channel": "google_ads_headline",
+        "text": "Café fresco na sua porta"
+      },
+      {
+        "name": "Post",
+        "channel": "instagram_caption",
+        "text": "Café torrado na semana, com frete por R$ 9."
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Venda café torrado na semana, frete de R$ 9. Não use a palavra barato."
+  }
+}

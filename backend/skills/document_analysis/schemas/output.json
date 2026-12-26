@@ -1,0 +1,120 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "documents": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "words": {
+            "type": "integer"
+          },
+          "reading_minutes": {
+            "type": "number"
+          },
+          "dates": {
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "amounts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "percentages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "emails": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "links": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "companies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "personal_ids": {
+            "type": "integer"
+          },
+          "terms": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "term": {
+                  "type": "string"
+                },
+                "occurrences": {
+                  "type": "integer"
+                },
+                "excerpts": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "term",
+                "occurrences",
+                "excerpts"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "commitments": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "source",
+          "words",
+          "reading_minutes",
+          "dates",
+          "amounts",
+          "percentages",
+          "emails",
+          "links",
+          "companies",
+          "personal_ids",
+          "terms",
+          "commitments"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "documents"
+  ],
+  "type": "object"
+}

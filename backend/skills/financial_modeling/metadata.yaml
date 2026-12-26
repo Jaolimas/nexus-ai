@@ -1,0 +1,9 @@
+id: financial_modeling
+name: Modelagem financeira
+version: 1
+category: finance
+owner: FIN-001
+description: >-
+  Calcula margem, resultado, caixa, ponto de equilíbrio, retorno do investimento e valor presente por período.
+permissions: []
+check_numbers: true

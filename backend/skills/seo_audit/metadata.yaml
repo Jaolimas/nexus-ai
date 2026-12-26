@@ -1,0 +1,9 @@
+id: seo_audit
+name: Auditoria de SEO
+version: 1
+category: marketing
+owner: MAR-002
+description: >-
+  Confere título, descrição, H1, indexação, imagens e outros pontos de SEO de uma página já lida.
+permissions: []
+check_numbers: false

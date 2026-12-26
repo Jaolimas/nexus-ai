@@ -1,0 +1,9 @@
+id: lead_generation
+name: Identificação de leads
+version: 1
+category: sales
+owner: SAL-002
+description: >-
+  Confere se cada empresa sugerida está na fonte, remove repetidas e recusa contatos pessoais.
+permissions: []
+check_numbers: false

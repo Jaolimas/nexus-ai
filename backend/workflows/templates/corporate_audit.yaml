@@ -1,0 +1,53 @@
+code: corporate-audit
+version: 1
+name: Auditoria interna
+purpose: Confere os registros da própria NEXUS e aponta falhas de controle, evidência, qualidade e custo.
+deliverable: Relatório de auditoria com achados, evidências e recomendações.
+goal: Auditar o funcionamento da NEXUS no período e no foco abaixo, com base nos registros.
+reporter: AUD-004
+inputs:
+  - id: period
+    label: Período
+    hint: Quantos dias para trás.
+    example: Últimos 30 dias
+  - id: focus
+    label: Foco
+    hint: O que mais preocupa você.
+    example: Custos de IA e aprovações
+  - id: policy
+    label: Regras a conferir
+    hint: Uma regra sua ou o nome de um documento da base.
+    example: Toda ação externa precisa de aprovação de uma pessoa
+    required: false
+    long: true
+tasks:
+  - key: T1
+    title: Controles
+    agent: AUD-001
+    objective: Confira os registros de auditoria, as aprovações e os eventos de segurança do período. Aponte controles que falharam ou que não puderam ser verificados.
+    criteria:
+      - Cada achado tem critério, evidência e efeito.
+      - O que não foi examinado está dito.
+  - key: T2
+    title: Evidências
+    agent: AUD-002
+    objective: Escolha uma amostra de trabalhos recentes e confira se os resumos se sustentam nas fontes ao seu alcance. Diga como a amostra foi escolhida.
+    criteria:
+      - Diz quantos trabalhos foram conferidos, entre quantos.
+      - Cada problema aponta o trabalho e o motivo.
+    required: false
+  - key: T3
+    title: Desempenho e custo
+    agent: AUD-003
+    objective: Meça conclusão, evidência, tempo e custo dos agentes no período e aponte o que mais merece atenção.
+    criteria:
+      - Cada taxa mostra o total de casos.
+      - Agentes com poucas tarefas não são comparados.
+  - key: T4
+    title: Políticas
+    agent: LEG-002
+    objective: Compare as regras do pedido e dos documentos com o que os controles mostram. Sem regra escrita, diga quais políticas a empresa deveria ter.
+    criteria:
+      - Cada regra tem veredito com evidência ou está marcada como incerta.
+    depends_on: [T1]
+    required: false

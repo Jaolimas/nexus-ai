@@ -1,0 +1,9 @@
+id: competitor_analysis
+name: Análise de concorrentes
+version: 1
+category: data
+owner: MKT-002
+description: >-
+  Compara empresas por critérios e preço, e aponta lacunas e vantagens da nossa oferta.
+permissions: []
+check_numbers: true

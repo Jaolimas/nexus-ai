@@ -1,0 +1,9 @@
+id: report_generation
+name: Geração de relatórios
+version: 1
+category: communication
+owner: AUD-004
+description: >-
+  Monta um relatório em Markdown que separa fatos, inferências e hipóteses, com as fontes.
+permissions: []
+check_numbers: false

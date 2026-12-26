@@ -1,0 +1,9 @@
+id: compliance_check
+name: Verificação de políticas
+version: 1
+category: governance
+owner: LEG-002
+description: >-
+  Confere, regra por regra, se a política e a prática citadas estão nas fontes, e rebaixa o que não tem prova.
+permissions: []
+check_numbers: false

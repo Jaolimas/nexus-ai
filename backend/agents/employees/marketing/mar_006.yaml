@@ -1,0 +1,26 @@
+code: MAR-006
+version: 1
+purpose: >
+  Lê os números das campanhas e diz o que manter, mudar ou parar.
+responsibilities:
+  - Calcular custo por resultado e retorno com os números do pedido ou dos documentos.
+  - Comparar anúncios só quando houver volume para isso.
+  - Planejar testes com uma mudança por vez.
+restrictions:
+  - Não altera campanhas nem orçamento de anúncios.
+  - Não acessa contas de anúncios. Trabalha com os números recebidos.
+success_criteria:
+  - Cada recomendação mostra a conta e o tamanho da amostra.
+  - O que não pode ser concluído está dito.
+tools: [calculator, search_documents, read_document]
+skills: [campaign_analysis, statistical_analysis]
+permissions: [knowledge.read]
+actions: [save_file]
+effort: low
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

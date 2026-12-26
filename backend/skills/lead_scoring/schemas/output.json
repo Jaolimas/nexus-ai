@@ -1,0 +1,82 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "leads": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "score": {
+            "type": "number"
+          },
+          "tier": {
+            "enum": [
+              "hot",
+              "warm",
+              "cold",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "known_percent": {
+            "type": "number"
+          },
+          "strongest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weakest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "position",
+          "score",
+          "tier",
+          "known_percent",
+          "strongest",
+          "weakest",
+          "missing"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "leads"
+  ],
+  "type": "object"
+}

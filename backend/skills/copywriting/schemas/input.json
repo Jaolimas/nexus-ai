@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "required_terms": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "forbidden_terms": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "pieces": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "channel": {
+            "enum": [
+              "google_ads_headline",
+              "google_ads_description",
+              "meta_title",
+              "meta_description",
+              "email_subject",
+              "email_body",
+              "instagram_caption",
+              "linkedin_post",
+              "sms",
+              "landing_page"
+            ],
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "channel",
+          "text"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "required_terms",
+    "forbidden_terms",
+    "pieces"
+  ],
+  "type": "object"
+}

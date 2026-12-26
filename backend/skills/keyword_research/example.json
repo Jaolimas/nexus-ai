@@ -1,0 +1,33 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "keywords": [
+      {
+        "term": "comprar café em grãos",
+        "intent": "transactional",
+        "relevance": 9,
+        "monthly_searches": null,
+        "difficulty": 40
+      },
+      {
+        "term": "como moer café em casa",
+        "intent": "informational",
+        "relevance": 7,
+        "monthly_searches": null,
+        "difficulty": null
+      },
+      {
+        "term": "Comprar cafe em graos",
+        "intent": "transactional",
+        "relevance": 9,
+        "monthly_searches": null,
+        "difficulty": null
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Vendemos café em grãos. A dificuldade de comprar café em grãos é 40."
+  }
+}

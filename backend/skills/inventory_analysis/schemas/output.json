@@ -1,0 +1,97 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "out_of_stock",
+              "order_now",
+              "ok",
+              "excess",
+              "no_demand"
+            ],
+            "type": "string"
+          },
+          "days_of_stock": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reorder_point": {
+            "type": "number"
+          },
+          "suggested_order": {
+            "type": "number"
+          },
+          "suggested_order_cost": {
+            "type": "number"
+          },
+          "stock_value": {
+            "type": "number"
+          },
+          "value_class": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "days_of_stock",
+          "reorder_point",
+          "suggested_order",
+          "suggested_order_cost",
+          "stock_value",
+          "value_class"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "stock_value": {
+      "type": "number"
+    },
+    "suggested_purchases": {
+      "type": "number"
+    },
+    "urgent": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "currency",
+    "items",
+    "stock_value",
+    "suggested_purchases",
+    "urgent"
+  ],
+  "type": "object"
+}

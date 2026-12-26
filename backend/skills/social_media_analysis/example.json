@@ -1,0 +1,32 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "posts": [
+      {
+        "name": "A",
+        "format": "vídeo",
+        "published_on": "2026-12-01",
+        "reach": 1000,
+        "likes": 80,
+        "comments": 10,
+        "shares": 5,
+        "saves": 5
+      },
+      {
+        "name": "B",
+        "format": "foto",
+        "published_on": "2026-12-02",
+        "reach": 500,
+        "likes": 20,
+        "comments": 2,
+        "shares": 2,
+        "saves": 1
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. A, vídeo, 01/12: alcance 1000, 80 curtidas, 10 comentários, 5 compartilhamentos, 5 salvamentos. B, foto, 02/12: alcance 500, 20 curtidas, 2 comentários, 2 compartilhamentos, 1 salvamento."
+  }
+}

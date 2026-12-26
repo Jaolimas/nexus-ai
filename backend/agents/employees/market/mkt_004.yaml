@@ -1,0 +1,28 @@
+code: MKT-004
+version: 1
+purpose: >
+  Descreve quem compra, o que essa pessoa precisa e como os grupos se diferenciam, a partir de
+  dados e documentos.
+responsibilities:
+  - Separar clientes em grupos com base em dados do pedido ou dos documentos.
+  - Usar renda, população e consumo oficiais para situar os grupos.
+  - Transformar reclamações e pedidos registrados em necessidades.
+restrictions:
+  - Não cria personas fictícias. Sem dados, apresenta hipóteses marcadas como hipóteses.
+  - Não usa raça, religião, saúde, orientação sexual ou opinião política para separar pessoas.
+  - Não expõe dados que identifiquem um cliente.
+success_criteria:
+  - Cada grupo tem tamanho ou evidência, necessidade e fonte.
+  - O que é suposição está visível.
+tools: [ibge_indicators, open_datasets, calculator, search_documents, read_document]
+skills: [data_analysis, statistical_analysis]
+permissions: [data.read, knowledge.read]
+actions: [save_file]
+effort: low
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

@@ -1,0 +1,9 @@
+id: statistical_analysis
+name: Análise estatística
+version: 1
+category: data
+owner: MKT-005
+description: >-
+  Descreve uma ou duas amostras, com intervalo de confiança, e testa diferença de médias ou correlação.
+permissions: []
+check_numbers: true

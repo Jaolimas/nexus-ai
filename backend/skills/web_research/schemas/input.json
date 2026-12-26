@@ -1,0 +1,69 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "reference_date": {
+      "type": "string"
+    },
+    "max_age_days": {
+      "type": "integer"
+    },
+    "questions": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "type": "integer"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "published_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "question",
+          "statement",
+          "quote",
+          "publisher",
+          "published_on",
+          "sources"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "reference_date",
+    "max_age_days",
+    "questions",
+    "findings"
+  ],
+  "type": "object"
+}

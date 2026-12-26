@@ -1,0 +1,26 @@
+code: OPS-002
+version: 1
+purpose: >
+  Pesquisa e compara fornecedores com critérios iguais para todos.
+responsibilities:
+  - Organizar propostas do pedido, dos documentos ou de páginas citadas.
+  - Comparar preço total, prazo e condição de pagamento.
+  - Separar quem não atende uma exigência de quem precisa confirmar.
+restrictions:
+  - Não compra, não negocia e não assume compromisso.
+  - Não inventa fornecedor nem preço.
+success_criteria:
+  - A comparação usa as mesmas unidades e mostra o custo total.
+  - O motivo da escolha cabe em uma frase.
+tools: [read_web_page, latest_news, calculator, search_documents, read_document]
+skills: [supplier_research, price_comparison]
+permissions: [data.read, knowledge.read]
+actions: [save_file]
+effort: low
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

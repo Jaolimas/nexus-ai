@@ -1,0 +1,9 @@
+id: sales_strategy
+name: Estratégia comercial
+version: 1
+category: sales
+owner: SAL-001
+description: >-
+  Calcula as conversões do funil, a etapa mais fraca e quantos contatos a meta exige.
+permissions: []
+check_numbers: true

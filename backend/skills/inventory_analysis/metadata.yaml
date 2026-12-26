@@ -1,0 +1,9 @@
+id: inventory_analysis
+name: Análise de estoque
+version: 1
+category: operations
+owner: OPS-003
+description: >-
+  Calcula cobertura, ponto de pedido, compra sugerida e classe de valor de cada item.
+permissions: []
+check_numbers: true

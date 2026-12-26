@@ -1,0 +1,188 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "campaigns": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "click_rate_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost_per_click": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conversion_rate_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost_per_conversion": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "return_on_ad_spend": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enough_data": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "click_rate_percent",
+          "cost_per_click",
+          "conversion_rate_percent",
+          "cost_per_conversion",
+          "return_on_ad_spend",
+          "enough_data"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "total": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "click_rate_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cost_per_click": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conversion_rate_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cost_per_conversion": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "return_on_ad_spend": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enough_data": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "click_rate_percent",
+        "cost_per_click",
+        "conversion_rate_percent",
+        "cost_per_conversion",
+        "return_on_ad_spend",
+        "enough_data"
+      ],
+      "type": "object"
+    },
+    "total_cost": {
+      "type": "number"
+    },
+    "lowest_cost_per_conversion": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "without_conversions": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "currency",
+    "campaigns",
+    "total",
+    "total_cost",
+    "lowest_cost_per_conversion",
+    "without_conversions"
+  ],
+  "type": "object"
+}

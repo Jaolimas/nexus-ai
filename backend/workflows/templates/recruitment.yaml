@@ -1,0 +1,56 @@
+code: recruitment
+version: 1
+name: Recrutamento
+purpose: Prepara a vaga, os critérios e a leitura dos currículos. A decisão é sempre de uma pessoa.
+deliverable: Vaga, critérios, matriz de competências e perguntas de entrevista, sem ranking de pessoas.
+goal: Preparar a seleção abaixo com critérios iguais para todos. A decisão sobre cada pessoa é humana.
+reporter: HR-001
+notice: Troque os nomes por iniciais e tire foto, idade, endereço, estado civil e documentos dos currículos. Envie só currículos de quem se candidatou.
+inputs:
+  - id: role
+    label: A vaga
+    hint: O que a pessoa vai fazer e em que condições.
+    example: Atendimento a clientes por chat, período integral, remoto
+    long: true
+  - id: essentials
+    label: O que é indispensável
+    hint: Só o que o trabalho exige de verdade.
+    example: Escrever com clareza e já ter atendido clientes
+    long: true
+  - id: resumes
+    label: Currículos
+    hint: O texto de cada um, sem dados pessoais, ou o nome dos documentos na base.
+    required: false
+    long: true
+tasks:
+  - key: T1
+    title: Critérios
+    agent: HR-001
+    objective: Defina os critérios da seleção a partir do trabalho, com peso, o que conta como evidência e como avaliar na entrevista.
+    criteria:
+      - Todo critério está ligado a uma atividade da vaga.
+      - Nenhum critério usa característica pessoal.
+  - key: T2
+    title: Texto da vaga
+    agent: HR-002
+    objective: Escreva a vaga com atividades, o que é indispensável, o que é desejável e as etapas da seleção. Diga o que a pessoa responsável ainda precisa definir.
+    criteria:
+      - O indispensável é o que está no pedido.
+      - Salário ou benefício que não foi informado aparece como pendente.
+    depends_on: [T1]
+  - key: T3
+    title: Matriz de competências
+    agent: HR-003
+    objective: Para cada currículo, mostre a evidência de cada critério e o que perguntar na entrevista. Sem currículos, entregue a matriz pronta para preencher.
+    criteria:
+      - Cada competência aponta para um trecho do currículo ou está marcada como não encontrada.
+      - Não há nota geral, ranking nem indicação de quem contratar.
+    depends_on: [T1]
+  - key: T4
+    title: Primeiras semanas
+    agent: HR-004
+    objective: Monte uma trilha para as primeiras semanas de quem for contratado, com prática e forma de verificar o aprendizado.
+    criteria:
+      - Cada etapa tem atividade, prazo e verificação.
+    depends_on: [T1]
+    required: false

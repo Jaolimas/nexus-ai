@@ -1,0 +1,88 @@
+code: market-intelligence
+version: 1
+name: Inteligência de mercado
+purpose: Mostra as oportunidades e os riscos de um mercado, com a prova de cada um.
+deliverable: Relatório com oportunidades, evidências, riscos e hipóteses a testar.
+goal: Avaliar o mercado abaixo e indicar onde vale a pena agir, com evidências, riscos e hipóteses.
+reporter: AUD-004
+inputs:
+  - id: market
+    label: Mercado
+    hint: O produto ou serviço e a região.
+    example: Cafés especiais vendidos pela internet no Brasil
+  - id: decision
+    label: Decisão que o relatório vai apoiar
+    hint: O que você vai decidir depois de ler.
+    example: Decidir se lançamos uma assinatura mensal
+  - id: known
+    label: O que você já sabe
+    hint: Números, páginas de concorrentes ou nomes de documentos da base. Os agentes só leem páginas escritas aqui.
+    example: Vendemos 300 pacotes por mês. Concorrente em https://exemplo.com
+    required: false
+    long: true
+tasks:
+  - key: T1
+    title: Situação do mercado
+    agent: MKT-001
+    objective: Descreva o mercado do pedido com indicadores oficiais, notícias recentes e o que a pessoa informou. Dimensione só se houver números com fonte.
+    criteria:
+      - Traz indicadores ou notícias com fonte e data, ou diz que não encontrou.
+      - Diz se é possível dimensionar o mercado e, se não for, quais dados faltam.
+  - key: T2
+    title: Concorrentes
+    agent: MKT-002
+    objective: Compare os concorrentes citados no pedido ou encontrados nas notícias, com os mesmos critérios. Se não houver nenhum, diga o que a pessoa deve informar.
+    criteria:
+      - Cada concorrente citado aparece no pedido, em uma página lida ou em uma notícia consultada.
+      - O que não foi possível descobrir está marcado como desconhecido.
+    required: false
+  - key: T3
+    title: Sinais de mudança
+    agent: MKT-003
+    objective: Aponte até três sinais de mudança neste mercado em notícias ou séries oficiais e diga o que confirmaria cada um.
+    criteria:
+      - Cada sinal tem fonte e data.
+      - Sinais vistos uma única vez não são chamados de tendência.
+    required: false
+  - key: T4
+    title: Quem compra
+    agent: MKT-004
+    objective: Descreva quem compra neste mercado e que necessidade tem, com dados oficiais de renda e população quando ajudarem.
+    criteria:
+      - O que é suposição está marcado como hipótese.
+      - Nenhum grupo é descrito por característica sensível.
+    required: false
+  - key: T5
+    title: Leitura dos números
+    agent: MKT-005
+    objective: Analise os números reunidos na situação do mercado e no pedido. Diga o que eles permitem concluir e o que não permitem.
+    criteria:
+      - Toda conta pode ser refeita com os números citados.
+      - A limitação da amostra ou da série está dita.
+    depends_on: [T1]
+    required: false
+  - key: T6
+    title: Efeito financeiro
+    agent: FIN-001
+    objective: Diga o que esta oportunidade exigiria em dinheiro e de que números depende. Calcule apenas com valores do pedido ou da situação do mercado.
+    criteria:
+      - Nenhum valor aparece sem fonte ou sem a conta.
+      - Os dados financeiros que faltam estão listados.
+    depends_on: [T1]
+    required: false
+  - key: T7
+    title: Conferência dos fatos
+    agent: AUD-002
+    objective: Escolha as afirmações da situação do mercado que mais pesam na decisão e confira cada uma nas fontes.
+    criteria:
+      - Cada afirmação conferida tem veredito e a fonte usada.
+      - Erros que mudam a conclusão aparecem primeiro.
+    depends_on: [T1]
+  - key: T8
+    title: Prioridades
+    agent: EXEC-001
+    objective: Com base na situação do mercado e na conferência dos fatos, indique até três prioridades para a decisão do pedido e o que ficaria de fora.
+    criteria:
+      - Cada prioridade tem motivo ligado a um resultado anterior e um próximo passo.
+      - Diz o que faria mudar de ideia.
+    depends_on: [T1, T7]

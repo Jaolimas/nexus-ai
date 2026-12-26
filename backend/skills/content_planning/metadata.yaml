@@ -1,0 +1,9 @@
+id: content_planning
+name: Planejamento de conteúdo
+version: 1
+category: marketing
+owner: MAR-001
+description: >-
+  Monta um calendário de publicações por canal e confere se o trabalho cabe nas horas disponíveis.
+permissions: []
+check_numbers: false

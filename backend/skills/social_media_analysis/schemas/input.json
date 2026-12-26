@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "posts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "published_on": {
+            "type": "string"
+          },
+          "reach": {
+            "type": "number"
+          },
+          "likes": {
+            "type": "number"
+          },
+          "comments": {
+            "type": "number"
+          },
+          "shares": {
+            "type": "number"
+          },
+          "saves": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "format",
+          "published_on",
+          "reach",
+          "likes",
+          "comments",
+          "shares",
+          "saves"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "posts"
+  ],
+  "type": "object"
+}

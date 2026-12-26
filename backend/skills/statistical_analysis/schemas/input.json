@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "samples": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "values"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "test": {
+      "enum": [
+        "none",
+        "difference",
+        "correlation"
+      ],
+      "type": "string"
+    },
+    "confidence_percent": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sources",
+    "samples",
+    "test",
+    "confidence_percent"
+  ],
+  "type": "object"
+}

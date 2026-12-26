@@ -1,0 +1,32 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "threshold_percent": 20,
+    "minimum_total": 10,
+    "topics": [
+      {
+        "name": "Café gelado",
+        "values": [
+          10,
+          12,
+          18,
+          24
+        ]
+      },
+      {
+        "name": "Chá",
+        "values": [
+          20,
+          21,
+          20,
+          19
+        ]
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Menções por mês. Café gelado: 10, 12, 18, 24. Chá: 20, 21, 20, 19."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "arguments": {
+    "claims": [
+      {
+        "statement": "O plano custa US$ 40 por mês.",
+        "quote": "custa US$ 40 por mês",
+        "sources": [
+          "pedido"
+        ]
+      },
+      {
+        "statement": "O plano atende 500 clientes.",
+        "quote": "custa US$ 40 por mês",
+        "sources": [
+          "pedido"
+        ]
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. O plano custa US$ 40 por mês e pode ser cancelado quando quisermos."
+  }
+}

@@ -1,0 +1,9 @@
+id: risk_assessment
+name: Avaliação de riscos
+version: 1
+category: governance
+owner: LEG-003
+description: >-
+  Classifica riscos por probabilidade e impacto, antes e depois da mitigação.
+permissions: []
+check_numbers: false

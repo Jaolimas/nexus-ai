@@ -1,0 +1,130 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "periods": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "contribution_margin": {
+            "type": "number"
+          },
+          "contribution_margin_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "operating_result": {
+            "type": "number"
+          },
+          "cash_flow": {
+            "type": "number"
+          },
+          "closing_cash": {
+            "type": "number"
+          },
+          "break_even_revenue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "contribution_margin",
+          "contribution_margin_percent",
+          "operating_result",
+          "cash_flow",
+          "closing_cash",
+          "break_even_revenue"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "total_revenue": {
+      "type": "number"
+    },
+    "total_costs": {
+      "type": "number"
+    },
+    "total_investment": {
+      "type": "number"
+    },
+    "total_result": {
+      "type": "number"
+    },
+    "result_margin_percent": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lowest_cash": {
+      "type": "number"
+    },
+    "lowest_cash_period": {
+      "type": "string"
+    },
+    "payback_period": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "net_present_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "notes",
+    "currency",
+    "periods",
+    "total_revenue",
+    "total_costs",
+    "total_investment",
+    "total_result",
+    "result_margin_percent",
+    "lowest_cash",
+    "lowest_cash_period",
+    "payback_period",
+    "net_present_value"
+  ],
+  "type": "object"
+}

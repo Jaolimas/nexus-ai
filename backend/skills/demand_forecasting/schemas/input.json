@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "item": {
+      "type": "string"
+    },
+    "history": {
+      "items": {
+        "type": "number"
+      },
+      "type": "array"
+    },
+    "season_length": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "periods_ahead": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sources",
+    "item",
+    "history",
+    "season_length",
+    "periods_ahead"
+  ],
+  "type": "object"
+}

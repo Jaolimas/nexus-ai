@@ -1,0 +1,74 @@
+code: lead-generation
+version: 1
+name: Geração de leads
+purpose: Encontra empresas que podem virar clientes, avalia cada uma e prepara a abordagem.
+deliverable: Lista de empresas com pontuação, evidência e rascunho de mensagem. Nada é enviado.
+goal: Encontrar empresas que possam virar clientes da oferta abaixo e preparar a abordagem, sem enviar nada.
+reporter: SAL-001
+notice: Os agentes não coletam e-mails nem telefones de pessoas. Eles só leem as páginas que você indicar e as notícias.
+inputs:
+  - id: offer
+    label: O que você vende
+    hint: O produto, o preço e o problema que ele resolve.
+    example: Café em grãos para escritórios, a partir de R$ 180 por mês
+    long: true
+  - id: ideal
+    label: Cliente ideal
+    hint: Setor, tamanho e região.
+    example: Escritórios com mais de 20 pessoas em Campinas
+  - id: sources
+    label: Onde procurar
+    hint: Páginas públicas, uma por linha, ou o nome de um documento da base com empresas.
+    example: https://exemplo.com/associados
+    long: true
+tasks:
+  - key: T1
+    title: Perfil de cliente
+    agent: SAL-001
+    objective: Defina o perfil de cliente em critérios que possam ser verificados em fontes públicas, com o peso de cada um.
+    criteria:
+      - Os critérios podem ser respondidos com sim, não ou desconhecido.
+      - Os pesos têm motivo.
+  - key: T2
+    title: Lista de empresas
+    agent: SAL-002
+    objective: Procure empresas nas fontes do pedido e em notícias e confira cada uma. Prefira uma lista curta a uma lista sem prova.
+    criteria:
+      - Cada empresa aparece em uma fonte consultada, com o trecho.
+      - Não há dado de contato de pessoas.
+      - Se as fontes não trouxerem empresas, a entrega diz isso.
+    depends_on: [T1]
+  - key: T3
+    title: Qualificação
+    agent: SAL-003
+    objective: Pontue as empresas encontradas com os critérios do perfil e diga o que falta confirmar em cada uma.
+    criteria:
+      - A pontuação usa só informação da lista ou do pedido.
+      - Informação desconhecida não conta como ponto positivo.
+    depends_on: [T1, T2]
+  - key: T4
+    title: Rascunho da abordagem
+    agent: SAL-004
+    objective: Escreva um rascunho de primeira mensagem para as empresas mais bem avaliadas, até três. É só um rascunho; não proponha o envio.
+    criteria:
+      - Cada mensagem parte de um fato verdadeiro sobre a empresa.
+      - Não há promessa, urgência falsa nem relação inventada.
+      - A mensagem diz como não receber mais contatos.
+    depends_on: [T3]
+  - key: T5
+    title: Cenários de proposta
+    agent: SAL-005
+    objective: Prepare cenários de proposta para a oferta do pedido, com o que se ganha e o que se cede em cada um.
+    criteria:
+      - Os valores vêm do pedido ou de uma conta mostrada.
+      - Os limites que só a pessoa responsável pode definir estão listados.
+    depends_on: [T1]
+    required: false
+  - key: T6
+    title: Verificação de regras
+    agent: LEG-002
+    objective: Confira se a lista e os rascunhos respeitam as políticas da empresa e o cuidado com dados pessoais.
+    criteria:
+      - Cada ponto verificado tem evidência ou está marcado como incerto.
+      - O que precisa ser corrigido antes de qualquer envio aparece primeiro.
+    depends_on: [T2, T4]

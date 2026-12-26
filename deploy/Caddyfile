@@ -1,0 +1,28 @@
+{
+	# Sem painel de administração do Caddy.
+	admin off
+}
+
+{$NEXUS_DOMAIN} {
+	# O acompanhamento ao vivo não pode esperar a compressão juntar dados.
+	@compressible not path */events
+	encode @compressible zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# A API aceita documentos de até 8 MB.
+	request_body {
+		max_size 10MB
+	}
+
+	# O Caddy descarta o X-Forwarded-For que o visitante enviar e escreve o endereço real.
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

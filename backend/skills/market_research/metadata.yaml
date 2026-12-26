@@ -1,0 +1,9 @@
+id: market_research
+name: Pesquisa de mercado
+version: 1
+category: data
+owner: MKT-001
+description: >-
+  Estima o tamanho de um mercado por recortes, o crescimento médio e a concentração entre empresas.
+permissions: []
+check_numbers: true

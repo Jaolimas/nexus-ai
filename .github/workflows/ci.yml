@@ -1,0 +1,77 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      POSTGRES_PASSWORD: ci-only
+      NEXUS_TEST_DATABASE_URL: postgresql+psycopg://nexus:ci-only@127.0.0.1:5432/nexus
+      NEXUS_TEST_REDIS_URL: redis://127.0.0.1:6379
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --wait
+      - run: pipx install uv==0.14.0
+      - run: uv sync --locked --no-group local
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync mypy .
+      - run: uv run --no-sync pytest
+      # Falha se uma dependência fixada tiver vulnerabilidade conhecida.
+      - run: uv audit --locked
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint -w apps/web
+      - run: npm run typecheck -w apps/web
+      - run: npm run test -w apps/web
+      - run: npm run build -w apps/web
+      - run: npm audit --audit-level=high
+
+  # A mesma composição da produção, com um certificado local.
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      COMPOSE_FILE: deploy/docker-compose.yml
+      SITE: https://localhost
+    steps:
+      - uses: actions/checkout@v4
+      - name: Demonstração
+        run: |
+          python3 scripts/production_env.py localhost --demo
+          docker compose build
+          docker compose up -d
+          curl -ksS --fail --retry 30 --retry-all-errors --retry-delay 2 "$SITE/api/v1/auth/options"
+          curl -ksS --fail "$SITE/api/v1/auth/options" | grep -q '"demo":true'
+          curl -ksS --fail "$SITE/login" | grep -q "Abrir demonstração"
+          curl -ksSI "$SITE/login" | grep -qi "^strict-transport-security"
+      - name: Empresa, com worker e backup
+        run: |
+          docker compose down --volumes
+          rm deploy/.env deploy/app.env
+          python3 scripts/production_env.py localhost
+          docker compose --profile company build
+          docker compose --profile company up -d
+          curl -ksS --fail --retry 30 --retry-all-errors --retry-delay 2 "$SITE/api/v1/auth/options"
+          curl -ksS --fail "$SITE/api/v1/auth/options" | grep -q '"demo":false'
+          docker compose exec -T worker python -c "import backend.worker"
+          docker compose run --rm -T backup run
+          docker compose run --rm -T backup check
+      - if: failure()
+        run: docker compose --profile company logs --no-color --tail 200

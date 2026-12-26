@@ -1,0 +1,110 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "requirements": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "weights": {
+      "additionalProperties": false,
+      "properties": {
+        "price": {
+          "type": "integer"
+        },
+        "delivery": {
+          "type": "integer"
+        },
+        "payment": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "price",
+        "delivery",
+        "payment"
+      ],
+      "type": "object"
+    },
+    "suppliers": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delivery_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "payment_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meets": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "price",
+          "delivery_days",
+          "payment_days",
+          "meets"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "currency",
+    "requirements",
+    "weights",
+    "suppliers"
+  ],
+  "type": "object"
+}

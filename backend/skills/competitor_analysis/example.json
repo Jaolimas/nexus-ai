@@ -1,0 +1,44 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "currency": "BRL",
+    "criteria": [
+      "Entrega grátis",
+      "Assinatura"
+    ],
+    "companies": [
+      {
+        "name": "Nossa",
+        "is_ours": true,
+        "price": 50,
+        "meets": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "Rival 1",
+        "is_ours": false,
+        "price": 40,
+        "meets": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "Rival 2",
+        "is_ours": false,
+        "price": 60,
+        "meets": [
+          true,
+          null
+        ]
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Nossa: R$ 50, com assinatura, sem entrega grátis. Rival 1: R$ 40, entrega grátis, sem assinatura. Rival 2: R$ 60, entrega grátis."
+  }
+}

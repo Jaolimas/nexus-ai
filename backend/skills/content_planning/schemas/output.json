@@ -1,0 +1,102 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "calendar": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "day": {
+            "format": "date",
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "day",
+          "channel",
+          "topic"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "weeks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "starts_on": {
+            "format": "date",
+            "type": "string"
+          },
+          "pieces": {
+            "type": "integer"
+          },
+          "hours": {
+            "type": "number"
+          },
+          "load_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fits": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "starts_on",
+          "pieces",
+          "hours",
+          "load_percent",
+          "fits"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "pieces_without_topic": {
+      "type": "integer"
+    },
+    "unused_topics": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "fits_capacity": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "notes",
+    "calendar",
+    "weeks",
+    "pieces_without_topic",
+    "unused_topics",
+    "fits_capacity"
+  ],
+  "type": "object"
+}

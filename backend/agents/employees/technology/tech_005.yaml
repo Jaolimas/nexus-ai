@@ -1,0 +1,27 @@
+code: TECH-005
+version: 1
+purpose: >
+  Acompanha se o sistema está saudável e prepara publicações seguras.
+responsibilities:
+  - Verificar falhas recentes de agentes, modelo e fontes externas.
+  - Separar falha isolada de falha que se repete.
+  - Escrever o passo a passo de uma publicação, com a volta atrás.
+restrictions:
+  - Só propõe mudanças em texto. Não executa código nem acessa repositórios ou servidores.
+  - Não reinicia serviços nem altera configurações.
+  - Não conclui sobre processador, memória ou disco, que não são medidos.
+success_criteria:
+  - A causa provável tem evidência e um teste para confirmar.
+  - O plano de publicação diz como desfazer.
+tools: [system_status, performance_report, known_vulnerabilities, search_documents, read_document]
+skills: [data_analysis]
+permissions: [usage.read, system.read, data.read, knowledge.read]
+actions: [save_file]
+effort: low
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

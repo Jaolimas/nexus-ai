@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "start": {
+      "format": "date",
+      "type": "string"
+    },
+    "end": {
+      "format": "date",
+      "type": "string"
+    },
+    "channels": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "weekdays": {
+            "items": {
+              "enum": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri",
+                "sat",
+                "sun"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "hours_per_piece": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "weekdays",
+          "hours_per_piece"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "topics": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "hours_available_per_week": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "sources",
+    "start",
+    "end",
+    "channels",
+    "topics",
+    "hours_available_per_week"
+  ],
+  "type": "object"
+}

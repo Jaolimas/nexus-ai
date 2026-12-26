@@ -1,0 +1,32 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "currency": "BRL",
+    "tolerance_percent": 10,
+    "lines": [
+      {
+        "category": "Anúncios",
+        "kind": "expense",
+        "planned": 1000,
+        "actual": 1450
+      },
+      {
+        "category": "Ferramentas",
+        "kind": "expense",
+        "planned": 600,
+        "actual": 580
+      },
+      {
+        "category": "Vendas",
+        "kind": "revenue",
+        "planned": 5000,
+        "actual": 4200
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Tolerância de 10%. Anúncios: planejado 1.000, gasto 1.450. Ferramentas: planejado 600, gasto 580. Vendas: esperado 5.000, recebido 4.200."
+  }
+}

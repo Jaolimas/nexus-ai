@@ -1,0 +1,50 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "criteria": [
+      {
+        "name": "Orçamento",
+        "weight": 3
+      },
+      {
+        "name": "Urgência",
+        "weight": 2
+      },
+      {
+        "name": "Perfil",
+        "weight": 1
+      }
+    ],
+    "leads": [
+      {
+        "name": "Lead 1",
+        "scores": [
+          8,
+          9,
+          7
+        ]
+      },
+      {
+        "name": "Lead 2",
+        "scores": [
+          4,
+          null,
+          6
+        ]
+      },
+      {
+        "name": "Lead 3",
+        "scores": [
+          null,
+          null,
+          9
+        ]
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Pesos: orçamento 3, urgência 2, perfil 1. Lead 1: 8, 9 e 7. Lead 2: orçamento 4 e perfil 6. Lead 3: perfil 9."
+  }
+}

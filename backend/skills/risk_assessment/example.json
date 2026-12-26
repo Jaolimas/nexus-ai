@@ -1,0 +1,28 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "risks": [
+      {
+        "description": "Fornecedor único atrasar",
+        "probability": 4,
+        "impact": 4,
+        "mitigation": "Homologar um segundo fornecedor",
+        "residual_probability": 2,
+        "residual_impact": 3
+      },
+      {
+        "description": "Vazamento de dados de clientes",
+        "probability": 2,
+        "impact": 5,
+        "mitigation": null,
+        "residual_probability": 2,
+        "residual_impact": 5
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Dependemos de um único fornecedor e guardamos dados de clientes."
+  }
+}

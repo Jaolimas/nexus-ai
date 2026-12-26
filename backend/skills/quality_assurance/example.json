@@ -1,0 +1,32 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "requirements": [
+      "Login",
+      "Pagamento"
+    ],
+    "cases": [
+      {
+        "name": "Entra com senha certa",
+        "requirements": [
+          1
+        ],
+        "priority": "high",
+        "result": "passed"
+      },
+      {
+        "name": "Recusa cartão vencido",
+        "requirements": [
+          2
+        ],
+        "priority": "high",
+        "result": "failed"
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Requisitos: login e pagamento. O teste de login passou. O de cartão vencido falhou."
+  }
+}

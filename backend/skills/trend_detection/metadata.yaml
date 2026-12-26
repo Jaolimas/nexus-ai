@@ -1,0 +1,9 @@
+id: trend_detection
+name: Detecção de tendências
+version: 1
+category: data
+owner: MKT-003
+description: >-
+  Classifica tópicos em alta, estáveis ou em queda, comparando períodos recentes com os anteriores.
+permissions: []
+check_numbers: true

@@ -1,0 +1,91 @@
+code: marketing-campaign
+version: 1
+name: Campanha de marketing
+purpose: Transforma um objetivo em uma campanha completa, pronta para você aprovar.
+deliverable: Briefing, conceito, textos, calendário e um arquivo da campanha aguardando a sua aprovação.
+goal: Preparar uma campanha completa para o produto abaixo. Nada é publicado nem comprado.
+reporter: MAR-001
+inputs:
+  - id: product
+    label: Produto e oferta
+    hint: O que é, por quanto e o que pode ser prometido.
+    example: Assinatura de café especial, R$ 59 por mês, primeira caixa em janeiro
+    long: true
+  - id: objective
+    label: Objetivo
+    hint: O resultado que você quer e até quando.
+    example: 100 novos assinantes até o fim de fevereiro
+  - id: channels
+    label: Canais e capacidade
+    hint: Onde você publica e quantas peças por semana consegue produzir.
+    example: Instagram e e-mail, três peças por semana, sem verba de anúncio
+  - id: voice
+    label: Tom de voz e restrições
+    hint: Como a marca fala e o que não pode aparecer.
+    required: false
+    long: true
+tasks:
+  - key: T1
+    title: Público
+    agent: MKT-004
+    objective: Descreva o público da campanha e a necessidade que o produto atende. Marque como hipótese o que não tiver dado.
+    criteria:
+      - Fatos têm fonte e suposições estão marcadas.
+      - Nenhum grupo é descrito por característica sensível.
+  - key: T2
+    title: Briefing
+    agent: MAR-001
+    objective: Escreva o briefing com público, objetivo, mensagem principal, canais, limites e a medida de sucesso.
+    criteria:
+      - O briefing respeita a capacidade informada.
+      - A medida de sucesso pode ser acompanhada.
+    depends_on: [T1]
+  - key: T3
+    title: Conceito
+    agent: MAR-005
+    objective: Proponha dois ou três conceitos para o briefing, recomende um e diga o que pode dar errado nele.
+    criteria:
+      - Os conceitos são distintos entre si.
+      - A recomendação se apoia no briefing.
+    depends_on: [T2]
+  - key: T4
+    title: Palavras-chave
+    agent: MAR-002
+    objective: Sugira os termos de busca mais ligados ao produto, por intenção, para uso nos textos.
+    criteria:
+      - Não há volume de busca sem fonte.
+    depends_on: [T2]
+    required: false
+  - key: T5
+    title: Textos
+    agent: MAR-004
+    objective: Escreva as peças dos canais do pedido no conceito recomendado, com duas opções para a peça principal. Entregue os textos completos.
+    criteria:
+      - Os textos estão completos e no tamanho do canal.
+      - Nenhum número, prazo ou promessa vai além do que o pedido autoriza.
+    depends_on: [T2, T3]
+  - key: T6
+    title: Calendário
+    agent: MAR-003
+    objective: Monte o calendário de publicações dentro da capacidade informada, com data, canal, tema e objetivo de cada peça.
+    criteria:
+      - A quantidade de peças cabe na capacidade informada.
+      - Cada peça tem data, canal e objetivo.
+    depends_on: [T2, T3]
+  - key: T7
+    title: Como medir
+    agent: MAR-006
+    objective: Diga quais números acompanhar em cada canal, com que frequência e qual resultado levaria a mudar algo.
+    criteria:
+      - Cada número pode ser obtido nos canais do pedido.
+      - Não há previsão de resultado sem histórico.
+    depends_on: [T2]
+    required: false
+  - key: T8
+    title: Campanha para aprovação
+    agent: MAR-001
+    objective: Reúna briefing, conceito, textos e calendário em um único arquivo e proponha uma ação save_file, em Markdown, com a campanha completa. Você só prepara o arquivo; a pessoa decide.
+    criteria:
+      - Há exatamente uma ação proposta, do tipo save_file, com a campanha completa.
+      - Os textos do arquivo são os aprovados na tarefa de textos.
+    depends_on: [T2, T3, T5, T6]

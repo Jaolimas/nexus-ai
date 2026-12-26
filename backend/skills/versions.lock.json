@@ -1,0 +1,92 @@
+{
+  "budget_analysis": {
+    "1": "c8b44a250450b185bec8dd4030543c8fe52026b4b65b2844427acac89db00073"
+  },
+  "campaign_analysis": {
+    "1": "6574c70f5b630e51112b72204cfcdfdac4b02d648f6a298c492670419e0c7499"
+  },
+  "code_review": {
+    "1": "35edbe7dbbf57e9fb441e9d1b7a7476d61a8e43c4d9d7f88277875289dcaa334"
+  },
+  "competitor_analysis": {
+    "1": "97f5aee9e3d9f1a49770ff1803a2abf7d37b26697e1e828b2ac63dc361c7e6f8"
+  },
+  "compliance_check": {
+    "1": "6a1211807ae88883a8342113199e2f8f1838ee7d080102649fa171f0bb9a5d87"
+  },
+  "content_planning": {
+    "1": "851df9d56547f96bb7f7d7b0077c5355969ae1273dadd4b8527109ad0ba08d41"
+  },
+  "contract_review": {
+    "1": "c1e75490c67adde794717a39ec7993ef01ab33dc2657a60bd3ea51d0f8b1f423"
+  },
+  "copywriting": {
+    "1": "f59e5ee634b1a369236b77b02bda10b77f6c24d97952bc95cfa11cb5f790b2b1"
+  },
+  "data_analysis": {
+    "1": "54d404e64dc891c9a78e91feb3c9fb545732d0350e068914268c97f3a301fce3"
+  },
+  "demand_forecasting": {
+    "1": "e2f1388230427e7f2f0257381785220d6945a2b8a52defaae0bd9fec0e941788"
+  },
+  "document_analysis": {
+    "1": "70369ff7f2611f6f84a715a6cafa1c52abdb719a06a04a2a83d21edca5cde339"
+  },
+  "fact_checking": {
+    "1": "51bbbc39bd3b78afd004cc468992ee5b1f3d3b672fe067c4d6b090463bb58874"
+  },
+  "financial_forecasting": {
+    "1": "7952f46833d061e396d44f0209dddc3f2659a58897b04fe455bc7b0c9f6cd5f3"
+  },
+  "financial_modeling": {
+    "1": "102697ce0cca0c4c4cbb760032a8cf520dc120adbf9a6d6d53c1355ca228b8d8"
+  },
+  "inventory_analysis": {
+    "1": "f580dc0d631d6361a5d5f83a53328785d7a3bbf00f875f35fad72b71694c33df"
+  },
+  "keyword_research": {
+    "1": "5514e2302414b67e95bd0ba83e4c9eef9d67e3895dd5f82c5b04aaedef2ff266"
+  },
+  "lead_generation": {
+    "1": "a05ea7030ac575b99d9600caad58f4cd76a3bc0dc52ba6f5f0a34867c2008d8d"
+  },
+  "lead_scoring": {
+    "1": "24e9c0ce708e105bd29f867ee00e27dbec92533a3eb345fe8f81c5d753086844"
+  },
+  "market_research": {
+    "1": "e9815acd0a09f820587d3a234b95b301b4904b0b14e30899c26b0133d3d672dd"
+  },
+  "price_comparison": {
+    "1": "218c8255347a57e797065b02d958269ccc75667547c5624251ab6e187a56be1e"
+  },
+  "quality_assurance": {
+    "1": "3465f28242b1c1fddba474b9b5b4644c1576fe3676acf44045dcd8f066f57710"
+  },
+  "report_generation": {
+    "1": "2a3f8d170ee609ddea715fd511d1f16ae6943291d916847d02721642140b062a"
+  },
+  "risk_assessment": {
+    "1": "c618b5a142bdc24781106fed3389adf14767e8c7877fc37901820773f5081b13"
+  },
+  "sales_strategy": {
+    "1": "bd47f64e1bcff22de54d1ddc0122e865ef785145a37e53f33d650c8e7e401fe1"
+  },
+  "seo_audit": {
+    "1": "c791573b8f1f82569007ab98a5713538c5bccd96531836126b0d3f19466958d1"
+  },
+  "social_media_analysis": {
+    "1": "a469de21590e04e61f540a9cc651ec57900962f9ca1a38eaaa22700d3ce59ffe"
+  },
+  "statistical_analysis": {
+    "1": "9e21ad9c1d8fa52c41095b5b6cfcf3f7aeb787a2e55e07d8c530ec66344c625e"
+  },
+  "supplier_research": {
+    "1": "418a46718b7b21d71bef8a4ba8a0a1514433ced856dca77d4315f6a24008e24d"
+  },
+  "trend_detection": {
+    "1": "b4f7f025c1c6c90636f9d6b382117e2faa64789c94717dc3ab2db9f6f5c9a0b7"
+  },
+  "web_research": {
+    "1": "48bf8815dac9d7ff763dd306b13040240447dfb9c1275fccd66d84620c7d150b"
+  }
+}

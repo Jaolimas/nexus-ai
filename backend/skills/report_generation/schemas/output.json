@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "markdown": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "integer"
+    },
+    "inferences": {
+      "type": "integer"
+    },
+    "hypotheses": {
+      "type": "integer"
+    },
+    "statements_with_source_percent": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sources_used": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "markdown",
+    "facts",
+    "inferences",
+    "hypotheses",
+    "statements_with_source_percent",
+    "sources_used"
+  ],
+  "type": "object"
+}

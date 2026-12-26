@@ -1,0 +1,9 @@
+id: campaign_analysis
+name: Análise de campanhas
+version: 1
+category: marketing
+owner: MAR-006
+description: >-
+  Calcula taxas, custo por clique, custo por conversão e retorno de campanhas, e avisa quando há poucos dados.
+permissions: []
+check_numbers: true

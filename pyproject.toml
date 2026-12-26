@@ -1,0 +1,81 @@
+[project]
+name = "nexus-ai-corporation"
+version = "0.1.0"
+description = "NEXUS AI: uma empresa virtual operada por 47 agentes, com aprovação humana."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "alembic>=1.20,<2",
+    "anthropic>=1,<2",
+    "argon2-cffi>=25.1",
+    "cryptography>=51.0.1",
+    "fastapi>=0.168,<0.169",
+    "httpx2>=2,<3",
+    "langgraph>=1,<2",
+    "langgraph-checkpoint-postgres>=3,<4",
+    "onnxruntime>=1.32,<2",
+    "psycopg[binary]>=3.3,<4",
+    "pydantic-settings>=2.10,<3",
+    "pypdf>=7,<8",
+    "python-multipart>=0.0.37",
+    "pyyaml>=6.0.2",
+    "redis>=8.2,<9",
+    "segno>=1.6.6",
+    "sqlalchemy>=2.1,<2.2",
+    "tokenizers>=1,<2",
+    "uvicorn>=0.58,<0.59",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pytest>=8.4",
+    "pytest-xdist>=3.8",
+    "ruff>=0.14",
+    "types-pyyaml>=6.0.12",
+]
+# PostgreSQL + pgvector reais e emulador de Redis para rodar sem Docker.
+local = [
+    "fakeredis[lua]>=2.42",
+    "pixeltable-pgserver>=0.7.2",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "local"]
+# O OneDrive não aceita hardlinks do cache do uv.
+link-mode = "copy"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "backend/skills"]
+addopts = "-q --strict-markers -n auto --maxprocesses=4"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["node_modules", "apps/web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
+# Fixtures importadas de outro arquivo de testes têm o nome do parâmetro.
+"tests/integration/test_skills.py" = ["S", "F811"]
+"tests/integration/test_integrations.py" = ["S", "F811"]
+"backend/skills/*/tests/**" = ["S"]
+"scripts/**" = ["S603", "S607"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+exclude = ["node_modules", "apps/web"]
+
+[[tool.mypy.overrides]]
+module = ["fakeredis.*", "onnxruntime.*", "pixeltable_pgserver.*"]
+ignore_missing_imports = true

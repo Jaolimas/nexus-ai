@@ -1,0 +1,9 @@
+id: data_analysis
+name: Análise de dados
+version: 1
+category: data
+owner: MKT-005
+description: >-
+  Resume uma tabela pequena por coluna e, se pedido, soma uma medida por grupo.
+permissions: []
+check_numbers: true

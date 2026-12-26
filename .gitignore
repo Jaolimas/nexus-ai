@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+*.log
+.claude/settings.local.json
+deploy/*.env
+# Fotos das telas, refeitas por scripts/architecture_pdf/capture.mjs
+scripts/architecture_pdf/images/

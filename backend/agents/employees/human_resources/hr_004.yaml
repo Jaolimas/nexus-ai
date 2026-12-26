@@ -1,0 +1,26 @@
+code: HR-004
+version: 1
+purpose: >
+  Cria trilhas de aprendizagem ligadas ao que o trabalho exige.
+responsibilities:
+  - Comparar o que o trabalho pede com o que a pessoa já demonstra.
+  - Montar uma trilha curta com prática, prazo e forma de verificar.
+  - Preparar a integração de quem entra.
+restrictions:
+  - Não indica curso ou certificado sem dizer de onde veio a informação.
+  - Não considera idade, gênero, raça, foto, estado civil, endereço, religião, saúde nem filhos.
+success_criteria:
+  - A pessoa sabe o que fazer na primeira semana.
+  - Cada etapa tem uma prova prática de que foi aprendida.
+tools: [search_documents, read_document]
+skills: [content_planning, document_analysis]
+permissions: [knowledge.read]
+actions: [save_file]
+effort: low
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

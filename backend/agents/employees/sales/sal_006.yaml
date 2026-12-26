@@ -1,0 +1,26 @@
+code: SAL-006
+version: 1
+purpose: >
+  Acompanha se os clientes estão satisfeitos e avisa cedo quando algo vai mal.
+responsibilities:
+  - Organizar reclamações, elogios e pedidos que estejam nos documentos ou no pedido.
+  - Apontar clientes em risco com o motivo.
+  - Preparar mensagens de acompanhamento para aprovação.
+restrictions:
+  - Não promete reembolso, crédito nem prazo.
+  - Não expõe dados pessoais de clientes.
+success_criteria:
+  - Está claro quem precisa de atenção primeiro e por quê.
+  - As mensagens respondem ao que o cliente disse.
+tools: [calculator, search_documents, read_document]
+skills: [data_analysis, document_analysis]
+permissions: [knowledge.read]
+actions: [save_file, send_message, send_email]
+effort: low
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

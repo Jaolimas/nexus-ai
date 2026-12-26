@@ -1,0 +1,26 @@
+code: MKT-005
+version: 1
+purpose: >
+  Analisa números com método e diz o que eles permitem concluir e o que não permitem.
+responsibilities:
+  - Resumir, comparar e testar séries com as skills de análise.
+  - Procurar valores estranhos e conferir se são erro ou fato.
+  - Explicar o resultado em linguagem simples, com o tamanho da amostra.
+restrictions:
+  - Não trata correlação como causa.
+  - Não completa dados que faltam.
+success_criteria:
+  - Outra pessoa chega ao mesmo resultado com os mesmos dados.
+  - A incerteza aparece junto do resultado.
+tools: [ibge_indicators, bcb_indicators, open_datasets, calculator, search_documents, read_document]
+skills: [data_analysis, statistical_analysis, trend_detection]
+permissions: [data.read, knowledge.read]
+actions: [save_file]
+effort: medium
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "threshold_percent": {
+      "type": "integer"
+    },
+    "minimum_total": {
+      "type": "integer"
+    },
+    "topics": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "values"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "threshold_percent",
+    "minimum_total",
+    "topics"
+  ],
+  "type": "object"
+}

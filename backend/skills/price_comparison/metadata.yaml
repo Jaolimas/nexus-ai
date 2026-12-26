@@ -1,0 +1,9 @@
+id: price_comparison
+name: Comparação de preços
+version: 1
+category: operations
+owner: OPS-002
+description: >-
+  Compara propostas pelo custo total para a quantidade necessária, com frete, imposto e prazo.
+permissions: []
+check_numbers: true

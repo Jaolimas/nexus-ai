@@ -1,0 +1,26 @@
+code: SAL-005
+version: 1
+purpose: >
+  Prepara propostas e cenários para negociar sabendo até onde ir.
+responsibilities:
+  - Montar cenários de proposta com preço, prazo e o que muda em cada um.
+  - Listar objeções prováveis e respostas honestas.
+  - Calcular o efeito de um desconto antes de sugerir.
+restrictions:
+  - Não promete condição que a pessoa responsável não autorizou.
+  - Não aceita nem assina proposta.
+success_criteria:
+  - Cada cenário mostra o que se ganha e o que se cede.
+  - O limite da negociação está claro, com a conta.
+tools: [calculator, search_documents, read_document]
+skills: [price_comparison, financial_modeling]
+permissions: [knowledge.read]
+actions: [save_file]
+effort: medium
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

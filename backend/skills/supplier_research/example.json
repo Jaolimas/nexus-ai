@@ -1,0 +1,39 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "currency": "BRL",
+    "requirements": [
+      "Emite nota fiscal"
+    ],
+    "weights": {
+      "price": 5,
+      "delivery": 3,
+      "payment": 2
+    },
+    "suppliers": [
+      {
+        "name": "A",
+        "price": 100,
+        "delivery_days": 10,
+        "payment_days": 30,
+        "meets": [
+          true
+        ]
+      },
+      {
+        "name": "B",
+        "price": 80,
+        "delivery_days": 20,
+        "payment_days": 15,
+        "meets": [
+          null
+        ]
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. A: R$ 100, entrega em 10 dias, paga em 30, emite nota fiscal. B: R$ 80, entrega em 20 dias, paga em 15."
+  }
+}

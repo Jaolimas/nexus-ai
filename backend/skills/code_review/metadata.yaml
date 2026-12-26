@@ -1,0 +1,9 @@
+id: code_review
+name: Revisão de código
+version: 1
+category: technology
+owner: TECH-002
+description: >-
+  Procura falhas conhecidas em um trecho de código: segredos, injeção, erros ignorados e funções complexas.
+permissions: []
+check_numbers: false

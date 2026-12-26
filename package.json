@@ -1,0 +1,26 @@
+{
+  "name": "nexus-ai-corporation",
+  "private": true,
+  "workspaces": ["apps/web"],
+  "engines": { "node": ">=22.22.2" },
+  "scripts": {
+    "setup": "python -m uv sync && npm install",
+    "dev": "python -m uv run python -m scripts.dev",
+    "demo": "python -m uv run python -m scripts.dev --demo",
+    "worker": "python -m uv run python -m backend.worker",
+    "backup": "python -m uv run python -m scripts.backup run",
+    "backup:check": "python -m uv run python -m scripts.backup check",
+    "backup:restore": "python -m uv run python -m scripts.backup restore",
+    "benchmark": "python -m uv run python -m scripts.benchmark",
+    "production-env": "python -m uv run python -m scripts.production_env",
+    "create-owner": "python -m uv run python -m backend.cli create-owner",
+    "connect-ai": "python -m uv run python -m backend.cli connect-ai",
+    "check-ai": "python -m uv run python -m backend.cli check-ai",
+    "download-search-model": "python -m uv run python -m backend.cli download-search-model",
+    "reset-password": "python -m uv run python -m backend.cli reset-password",
+    "reset-mfa": "python -m uv run python -m backend.cli reset-mfa",
+    "test": "python -m uv run pytest && npm run test -w apps/web",
+    "check": "python -m uv run ruff check . && python -m uv run ruff format --check . && python -m uv run mypy . && npm run lint -w apps/web && npm run typecheck -w apps/web",
+    "build": "npm run build -w apps/web"
+  }
+}

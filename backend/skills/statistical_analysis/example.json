@@ -1,0 +1,44 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "samples": [
+      {
+        "name": "Página A",
+        "values": [
+          12,
+          15,
+          14,
+          10,
+          13,
+          15,
+          11,
+          14,
+          13,
+          12
+        ]
+      },
+      {
+        "name": "Página B",
+        "values": [
+          16,
+          18,
+          17,
+          15,
+          19,
+          16,
+          18,
+          17,
+          16,
+          20
+        ]
+      }
+    ],
+    "test": "difference",
+    "confidence_percent": 95
+  },
+  "texts": {
+    "pedido": "Demonstração. Contatos por dia. Página A: 12, 15, 14, 10, 13, 15, 11, 14, 13, 12. Página B: 16, 18, 17, 15, 19, 16, 18, 17, 16, 20."
+  }
+}

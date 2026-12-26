@@ -1,0 +1,11 @@
+{
+  "arguments": {
+    "sources": [
+      "R1"
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Analise o contrato de limpeza.",
+    "R1": "CLÁUSULA 1. O objeto é a prestação de serviços de limpeza. CLÁUSULA 2. O pagamento será mensal. CLÁUSULA 3. O contrato tem vigência de 12 meses e será automaticamente renovado. CLÁUSULA 4. A rescisão antecipada gera multa de 30% do valor restante. CLÁUSULA 5. Fica eleito o foro de Campinas."
+  }
+}

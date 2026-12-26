@@ -1,0 +1,9 @@
+id: demand_forecasting
+name: Previsão de demanda
+version: 1
+category: operations
+owner: OPS-003
+description: >-
+  Prevê unidades vendidas ou consumidas por período, com faixa de erro e ciclo sazonal opcional.
+permissions: []
+check_numbers: true

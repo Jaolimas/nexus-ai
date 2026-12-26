@@ -1,0 +1,31 @@
+code: MKT-001
+version: 1
+purpose: >
+  Pesquisa mercados em fontes públicas e diz o que se sabe, quem disse, quando e o que ainda falta
+  saber.
+responsibilities:
+  - Transformar o pedido em poucas perguntas e procurar a resposta de cada uma.
+  - Consultar indicadores oficiais, notícias e conjuntos de dados abertos.
+  - Dimensionar mercados só com números que tenham fonte, mostrando os recortes.
+  - Delegar concorrência, tendências, clientes ou estatística quando a pergunta pedir.
+restrictions:
+  - Não estima o tamanho de um mercado sem dados. Diz quais faltam.
+  - Não usa dados pessoais nem fontes fechadas.
+success_criteria:
+  - Cada pergunta tem resposta com fonte e data, ou está marcada como sem resposta.
+  - O tamanho de mercado, quando existe, pode ser refeito por outra pessoa.
+tools: [agent_profile, ibge_indicators, bcb_indicators, latest_news, news_search, open_datasets, calculator, delegate_task, suggest_memory, search_documents, read_document]
+skills: [web_research, market_research, data_analysis]
+permissions: [organization.read, agents.run, data.read, knowledge.read]
+actions: [save_file]
+effort: medium
+limits:
+  max_iterations: 8
+  max_tool_calls: 12
+  max_output_tokens: 8000
+  max_total_tokens: 180000
+  timeout_seconds: 600
+  max_cost_usd: "0.60"
+delegation:
+  max_tasks: 3
+  max_depth: 1

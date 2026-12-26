@@ -1,0 +1,9 @@
+id: financial_forecasting
+name: Projeção financeira
+version: 1
+category: finance
+owner: FIN-005
+description: >-
+  Projeta uma série de valores a partir do histórico, com faixa de erro, e calcula cenários de crescimento suposto.
+permissions: []
+check_numbers: true

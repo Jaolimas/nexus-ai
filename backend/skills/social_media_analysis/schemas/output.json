@@ -1,0 +1,125 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "posts": {
+      "type": "integer"
+    },
+    "reach": {
+      "type": "number"
+    },
+    "engagement_percent": {
+      "type": "number"
+    },
+    "by_format": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "posts": {
+            "type": "integer"
+          },
+          "reach": {
+            "type": "number"
+          },
+          "engagement_percent": {
+            "type": "number"
+          },
+          "enough": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "posts",
+          "reach",
+          "engagement_percent",
+          "enough"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "by_weekday": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "posts": {
+            "type": "integer"
+          },
+          "reach": {
+            "type": "number"
+          },
+          "engagement_percent": {
+            "type": "number"
+          },
+          "enough": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "posts",
+          "reach",
+          "engagement_percent",
+          "enough"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "best": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "engagement_percent": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "engagement_percent"
+      ],
+      "type": "object"
+    },
+    "worst": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "engagement_percent": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "engagement_percent"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "notes",
+    "posts",
+    "reach",
+    "engagement_percent",
+    "by_format",
+    "by_weekday",
+    "best",
+    "worst"
+  ],
+  "type": "object"
+}

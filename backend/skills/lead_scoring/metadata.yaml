@@ -1,0 +1,9 @@
+id: lead_scoring
+name: Qualificação de leads
+version: 1
+category: sales
+owner: SAL-003
+description: >-
+  Ordena leads por critérios com peso e mostra o que falta saber sobre cada um.
+permissions: []
+check_numbers: false

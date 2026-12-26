@@ -1,0 +1,34 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "columns": [
+      "região",
+      "vendas"
+    ],
+    "rows": [
+      [
+        "Sul",
+        1200
+      ],
+      [
+        "Norte",
+        800
+      ],
+      [
+        "Sul",
+        500
+      ],
+      [
+        "Norte",
+        null
+      ]
+    ],
+    "group_by": "região",
+    "metric": "vendas"
+  },
+  "texts": {
+    "pedido": "Demonstração. Vendas por região: Sul 1200, Norte 800, Sul 500 e uma venda do Norte sem valor."
+  }
+}

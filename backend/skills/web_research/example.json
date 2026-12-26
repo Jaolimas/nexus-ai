@@ -1,0 +1,26 @@
+{
+  "arguments": {
+    "reference_date": "2026-12-20",
+    "max_age_days": 90,
+    "questions": [
+      "O consumo de café subiu?",
+      "Quem são os maiores compradores?"
+    ],
+    "findings": [
+      {
+        "question": 1,
+        "statement": "O consumo subiu 3%.",
+        "quote": "consumo de café subiu 3% no ano",
+        "publisher": "Jornal A",
+        "published_on": "2026-12-01",
+        "sources": [
+          "R1"
+        ]
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Pesquise o consumo de café.",
+    "R1": "O consumo de café subiu 3% no ano, segundo a associação."
+  }
+}

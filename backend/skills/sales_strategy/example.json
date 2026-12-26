@@ -1,0 +1,27 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "currency": "BRL",
+    "stages": [
+      {
+        "name": "Contatos",
+        "count": 200
+      },
+      {
+        "name": "Propostas",
+        "count": 40
+      },
+      {
+        "name": "Clientes",
+        "count": 10
+      }
+    ],
+    "revenue_target": 30000,
+    "average_ticket": 1500
+  },
+  "texts": {
+    "pedido": "Demonstração. No mês: 200 contatos, 40 propostas, 10 clientes. Meta de R$ 30.000 com venda média de R$ 1.500."
+  }
+}

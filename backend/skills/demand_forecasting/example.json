@@ -1,0 +1,23 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "item": "Camiseta",
+    "history": [
+      40,
+      42,
+      39,
+      45,
+      47,
+      46,
+      50,
+      52
+    ],
+    "season_length": null,
+    "periods_ahead": 3
+  },
+  "texts": {
+    "pedido": "Demonstração. Camisetas vendidas por mês: 40, 42, 39, 45, 47, 46, 50, 52."
+  }
+}

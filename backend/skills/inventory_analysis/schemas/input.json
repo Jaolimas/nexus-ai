@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "cover_days": {
+      "type": "integer"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "on_hand": {
+            "type": "number"
+          },
+          "on_order": {
+            "type": "number"
+          },
+          "unit_cost": {
+            "type": "number"
+          },
+          "daily_demand": {
+            "type": "number"
+          },
+          "lead_time_days": {
+            "type": "number"
+          },
+          "safety_days": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "on_hand",
+          "on_order",
+          "unit_cost",
+          "daily_demand",
+          "lead_time_days",
+          "safety_days"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "currency",
+    "cover_days",
+    "items"
+  ],
+  "type": "object"
+}

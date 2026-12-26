@@ -1,0 +1,100 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "risks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "level": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "type": "string"
+          },
+          "residual_score": {
+            "type": "integer"
+          },
+          "residual_level": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "type": "string"
+          },
+          "mitigation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "description",
+          "score",
+          "level",
+          "residual_score",
+          "residual_level",
+          "mitigation"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "critical": {
+      "type": "integer"
+    },
+    "high": {
+      "type": "integer"
+    },
+    "medium": {
+      "type": "integer"
+    },
+    "low": {
+      "type": "integer"
+    },
+    "without_mitigation": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "needs_human_decision": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "risks",
+    "critical",
+    "high",
+    "medium",
+    "low",
+    "without_mitigation",
+    "needs_human_decision"
+  ],
+  "type": "object"
+}

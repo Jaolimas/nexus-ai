@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "decision": {
+      "enum": [
+        "ready",
+        "not_ready",
+        "insufficient_evidence"
+      ],
+      "type": "string"
+    },
+    "covered_percent": {
+      "type": "number"
+    },
+    "executed_percent": {
+      "type": "number"
+    },
+    "passed_percent": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "uncovered": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "failed": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "pending_high": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "decision",
+    "covered_percent",
+    "executed_percent",
+    "passed_percent",
+    "uncovered",
+    "failed",
+    "pending_high"
+  ],
+  "type": "object"
+}

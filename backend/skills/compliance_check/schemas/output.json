@@ -1,0 +1,78 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "practice": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "meets",
+              "violates",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "changed_because": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rule_not_found",
+                  "practice_not_found"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "rule",
+          "practice",
+          "verdict",
+          "changed_because"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "meets": {
+      "type": "integer"
+    },
+    "violates": {
+      "type": "integer"
+    },
+    "unclear": {
+      "type": "integer"
+    },
+    "violations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "items",
+    "meets",
+    "violates",
+    "unclear",
+    "violations"
+  ],
+  "type": "object"
+}

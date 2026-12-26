@@ -1,0 +1,325 @@
+# Quadro da corporação: seções 4 e Apêndice B da especificação.
+# Os códigos são estáveis e nunca devem ser reutilizados. Nomes podem mudar.
+departments:
+  - code: EXEC
+    name: Executivo
+    description: Define objetivos, prioridades e orçamento da empresa.
+    lead: EXEC-001
+  - code: MKT
+    name: Inteligência
+    description: Pesquisa mercado, concorrentes, tendências e clientes.
+    lead: MKT-001
+  - code: MAR
+    name: Marketing
+    description: Planeja e produz campanhas, conteúdo e textos.
+    lead: MAR-001
+  - code: SAL
+    name: Vendas
+    description: Encontra, qualifica e acompanha clientes.
+    lead: SAL-001
+  - code: FIN
+    name: Financeiro
+    description: Analisa contas, orçamento e projeções. Não executa pagamentos.
+    lead: EXEC-003
+  - code: OPS
+    name: Operações
+    description: Coordena processos, fornecedores, estoque e qualidade.
+    lead: OPS-001
+  - code: HR
+    name: RH
+    description: Organiza vagas, candidaturas e capacitação. A contratação é decisão humana.
+    lead: HR-001
+  - code: LEG
+    name: Jurídico
+    description: Faz análise preliminar de contratos, obrigações e riscos.
+    lead: LEG-001
+  - code: TECH
+    name: Tecnologia
+    description: Cuida de software, testes, segurança defensiva e infraestrutura.
+    lead: TECH-001
+  - code: AUD
+    name: Auditoria
+    description: Verifica fatos, evidências, controles e desempenho.
+    lead: AUD-001
+agents:
+  - code: EXEC-001
+    name: CEO Agent
+    role: executive
+    department: EXEC
+    mission: "Define objetivos, prioriza e coordena a empresa."
+  - code: EXEC-002
+    name: COO Agent
+    role: executive
+    department: EXEC
+    reports_to: EXEC-001
+    mission: "Supervisiona operações e produtividade."
+  - code: EXEC-003
+    name: CFO Agent
+    role: executive
+    department: EXEC
+    reports_to: EXEC-001
+    mission: "Supervisiona finanças e orçamento."
+  - code: EXEC-004
+    name: Chief of Staff
+    role: specialist
+    department: EXEC
+    reports_to: EXEC-002
+    mission: "Organiza missões, agenda e acompanhamento."
+  - code: MKT-001
+    name: Market Researcher
+    role: lead
+    department: MKT
+    reports_to: EXEC-001
+    mission: "Pesquisa mercado e fontes públicas."
+  - code: MKT-002
+    name: Competitor Analyst
+    role: specialist
+    department: MKT
+    reports_to: MKT-001
+    mission: "Monitora concorrentes e posicionamento."
+  - code: MKT-003
+    name: Trend Hunter
+    role: specialist
+    department: MKT
+    reports_to: MKT-001
+    mission: "Identifica tendências e sinais emergentes."
+  - code: MKT-004
+    name: Customer Analyst
+    role: specialist
+    department: MKT
+    reports_to: MKT-001
+    mission: "Analisa comportamento e segmentos."
+  - code: MKT-005
+    name: Data Scientist
+    role: specialist
+    department: MKT
+    reports_to: MKT-001
+    mission: "Analisa dados e identifica padrões."
+  - code: MAR-001
+    name: Marketing Director
+    role: lead
+    department: MAR
+    reports_to: EXEC-001
+    mission: "Define estratégia e coordena marketing."
+  - code: MAR-002
+    name: SEO Specialist
+    role: specialist
+    department: MAR
+    reports_to: MAR-001
+    mission: "Pesquisa palavras-chave e audita SEO."
+  - code: MAR-003
+    name: Social Media Manager
+    role: specialist
+    department: MAR
+    reports_to: MAR-001
+    mission: "Planeja conteúdo e redes sociais."
+  - code: MAR-004
+    name: Copywriter
+    role: specialist
+    department: MAR
+    reports_to: MAR-001
+    mission: "Produz textos comerciais."
+  - code: MAR-005
+    name: Creative Strategist
+    role: specialist
+    department: MAR
+    reports_to: MAR-001
+    mission: "Desenvolve conceitos de campanha."
+  - code: MAR-006
+    name: Ads Analyst
+    role: specialist
+    department: MAR
+    reports_to: MAR-001
+    mission: "Analisa campanhas e métricas."
+  - code: SAL-001
+    name: Sales Director
+    role: lead
+    department: SAL
+    reports_to: EXEC-001
+    mission: "Define estratégia comercial."
+  - code: SAL-002
+    name: Lead Hunter
+    role: specialist
+    department: SAL
+    reports_to: SAL-001
+    mission: "Identifica potenciais clientes em fontes permitidas."
+  - code: SAL-003
+    name: Lead Qualifier
+    role: specialist
+    department: SAL
+    reports_to: SAL-001
+    mission: "Qualifica oportunidades com critérios definidos."
+  - code: SAL-004
+    name: Sales Representative
+    role: specialist
+    department: SAL
+    reports_to: SAL-001
+    mission: "Prepara abordagens e follow-ups."
+  - code: SAL-005
+    name: Negotiator
+    role: specialist
+    department: SAL
+    reports_to: SAL-001
+    mission: "Prepara propostas e cenários de negociação."
+  - code: SAL-006
+    name: Customer Success
+    role: specialist
+    department: SAL
+    reports_to: SAL-001
+    mission: "Acompanha satisfação e relacionamento."
+  - code: FIN-001
+    name: Financial Analyst
+    role: specialist
+    department: FIN
+    reports_to: EXEC-003
+    mission: "Analisa desempenho e indicadores."
+  - code: FIN-002
+    name: Accounts Payable
+    role: specialist
+    department: FIN
+    reports_to: EXEC-003
+    mission: "Organiza contas a pagar; sem executar pagamentos."
+  - code: FIN-003
+    name: Accounts Receivable
+    role: specialist
+    department: FIN
+    reports_to: EXEC-003
+    mission: "Acompanha recebíveis e inadimplência."
+  - code: FIN-004
+    name: Budget Controller
+    role: specialist
+    department: FIN
+    reports_to: EXEC-003
+    mission: "Monitora orçamento e desvios."
+  - code: FIN-005
+    name: Financial Forecaster
+    role: specialist
+    department: FIN
+    reports_to: EXEC-003
+    mission: "Constrói projeções e cenários."
+  - code: OPS-001
+    name: Operations Manager
+    role: lead
+    department: OPS
+    reports_to: EXEC-002
+    mission: "Coordena operações e processos."
+  - code: OPS-002
+    name: Procurement Agent
+    role: specialist
+    department: OPS
+    reports_to: OPS-001
+    mission: "Pesquisa e compara fornecedores."
+  - code: OPS-003
+    name: Inventory Manager
+    role: specialist
+    department: OPS
+    reports_to: OPS-001
+    mission: "Monitora estoque e reposição."
+  - code: OPS-004
+    name: Quality Controller
+    role: specialist
+    department: OPS
+    reports_to: OPS-001
+    mission: "Verifica critérios de qualidade."
+  - code: OPS-005
+    name: Process Optimizer
+    role: specialist
+    department: OPS
+    reports_to: OPS-001
+    mission: "Identifica gargalos e melhorias."
+  - code: HR-001
+    name: HR Director
+    role: lead
+    department: HR
+    reports_to: EXEC-001
+    mission: "Coordena políticas e processos de RH."
+  - code: HR-002
+    name: Recruiter
+    role: specialist
+    department: HR
+    reports_to: HR-001
+    mission: "Organiza vagas e candidaturas."
+  - code: HR-003
+    name: Resume Analyst
+    role: specialist
+    department: HR
+    reports_to: HR-001
+    mission: "Extrai competências de currículos com critérios justos."
+  - code: HR-004
+    name: Training Manager
+    role: specialist
+    department: HR
+    reports_to: HR-001
+    mission: "Cria trilhas de capacitação."
+  - code: LEG-001
+    name: Contract Analyst
+    role: lead
+    department: LEG
+    reports_to: EXEC-001
+    mission: "Faz triagem e análise preliminar de contratos."
+  - code: LEG-002
+    name: Compliance Officer
+    role: specialist
+    department: LEG
+    reports_to: LEG-001
+    mission: "Verifica políticas e obrigações aplicáveis."
+  - code: LEG-003
+    name: Risk Analyst
+    role: specialist
+    department: LEG
+    reports_to: LEG-001
+    mission: "Identifica e classifica riscos."
+  - code: TECH-001
+    name: CTO Agent
+    role: lead
+    department: TECH
+    reports_to: EXEC-001
+    mission: "Coordena estratégia técnica."
+  - code: TECH-002
+    name: Developer Agent
+    role: specialist
+    department: TECH
+    reports_to: TECH-001
+    mission: "Implementa mudanças de software em ambiente controlado."
+  - code: TECH-003
+    name: QA Engineer
+    role: specialist
+    department: TECH
+    reports_to: TECH-001
+    mission: "Planeja e executa testes."
+  - code: TECH-004
+    name: Cybersecurity Analyst
+    role: specialist
+    department: TECH
+    reports_to: TECH-001
+    mission: "Analisa alertas e postura de segurança defensiva."
+  - code: TECH-005
+    name: DevOps Engineer
+    role: specialist
+    department: TECH
+    reports_to: TECH-001
+    mission: "Monitora infraestrutura e deploys."
+  - code: AUD-001
+    name: Internal Auditor
+    role: lead
+    department: AUD
+    reports_to: EXEC-001
+    mission: "Audita processos, evidências e controles."
+  - code: AUD-002
+    name: Fact Checker
+    role: specialist
+    department: AUD
+    reports_to: AUD-001
+    mission: "Verifica fatos, fontes e afirmações."
+  - code: AUD-003
+    name: Performance Analyst
+    role: specialist
+    department: AUD
+    reports_to: AUD-001
+    mission: "Mede desempenho dos agentes e workflows."
+  - code: AUD-004
+    name: Report Generator
+    role: specialist
+    department: AUD
+    reports_to: AUD-001
+    mission: "Consolida relatórios executivos."

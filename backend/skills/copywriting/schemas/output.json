@@ -1,0 +1,109 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "pieces": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "channel": {
+            "enum": [
+              "google_ads_headline",
+              "google_ads_description",
+              "meta_title",
+              "meta_description",
+              "email_subject",
+              "email_body",
+              "instagram_caption",
+              "linkedin_post",
+              "sms",
+              "landing_page"
+            ],
+            "type": "string"
+          },
+          "characters": {
+            "type": "integer"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fits": {
+            "type": "boolean"
+          },
+          "long_sentences": {
+            "type": "integer"
+          },
+          "numbers_without_source": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "claims_to_prove": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "forbidden_found": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "missing_terms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "ready": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "channel",
+          "characters",
+          "limit",
+          "fits",
+          "long_sentences",
+          "numbers_without_source",
+          "claims_to_prove",
+          "forbidden_found",
+          "missing_terms",
+          "ready"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "to_fix": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "pieces",
+    "to_fix"
+  ],
+  "type": "object"
+}

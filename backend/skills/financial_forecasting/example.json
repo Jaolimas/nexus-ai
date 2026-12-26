@@ -1,0 +1,30 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "currency": "BRL",
+    "history": [
+      1000,
+      1100,
+      1210,
+      1290,
+      1400,
+      1520
+    ],
+    "periods_ahead": 3,
+    "scenarios": [
+      {
+        "name": "Sem crescer",
+        "growth_percent": 0
+      },
+      {
+        "name": "Otimista",
+        "growth_percent": 10
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Receita mensal: 1000, 1100, 1210, 1290, 1400, 1520. Cenário otimista de 10% ao mês."
+  }
+}

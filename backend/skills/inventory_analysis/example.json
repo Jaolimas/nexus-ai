@@ -1,0 +1,32 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "currency": "BRL",
+    "cover_days": 30,
+    "items": [
+      {
+        "name": "Caneca",
+        "on_hand": 20,
+        "on_order": 0,
+        "unit_cost": 12,
+        "daily_demand": 3,
+        "lead_time_days": 7,
+        "safety_days": 3
+      },
+      {
+        "name": "Pôster",
+        "on_hand": 300,
+        "on_order": 0,
+        "unit_cost": 5,
+        "daily_demand": 1,
+        "lead_time_days": 10,
+        "safety_days": 5
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Caneca: 20 em mãos, custo 12, 3 por dia, entrega em 7 dias, 3 de segurança. Pôster: 300 em mãos, custo 5, 1 por dia, entrega em 10 dias, 5 de segurança."
+  }
+}

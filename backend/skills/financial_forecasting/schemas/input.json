@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "history": {
+      "items": {
+        "type": "number"
+      },
+      "type": "array"
+    },
+    "periods_ahead": {
+      "type": "integer"
+    },
+    "scenarios": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "growth_percent": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "growth_percent"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "currency",
+    "history",
+    "periods_ahead",
+    "scenarios"
+  ],
+  "type": "object"
+}

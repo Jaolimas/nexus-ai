@@ -1,0 +1,12 @@
+{
+  "arguments": {
+    "sources": [
+      "R1"
+    ],
+    "keyword": "café especial"
+  },
+  "texts": {
+    "pedido": "Demonstração. Audite a página de café.",
+    "R1": "{\"data\": {\"url\": \"https://exemplo.example/cafe\", \"title\": \"Café especial em grãos: guia de compra\", \"description\": \"Como escolher café especial em grãos, com torra, origem, preço e o que olhar na embalagem.\", \"headings\": [{\"level\": 1, \"text\": \"Café especial em grãos\"}], \"noindex\": false, \"canonical\": \"https://exemplo.example/cafe\", \"language\": \"pt-BR\", \"viewport\": true, \"images\": 4, \"images_without_alt\": 1, \"words\": 640, \"structured_data\": false, \"text\": \"Guia de café.\"}}"
+  }
+}

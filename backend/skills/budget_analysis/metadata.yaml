@@ -1,0 +1,9 @@
+id: budget_analysis
+name: Análise orçamentária
+version: 1
+category: finance
+owner: FIN-004
+description: >-
+  Compara planejado e realizado por categoria e aponta os desvios que mais pesam.
+permissions: []
+check_numbers: true

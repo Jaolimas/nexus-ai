@@ -1,0 +1,13 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "file": "total.py",
+    "language": "python",
+    "code": "def total(itens=[]):\n    try:\n        return sum(itens)\n    except:\n        pass\n"
+  },
+  "texts": {
+    "pedido": "Demonstração. Revise:\ndef total(itens=[]):\n    try:\n        return sum(itens)\n    except:\n        pass\n"
+  }
+}

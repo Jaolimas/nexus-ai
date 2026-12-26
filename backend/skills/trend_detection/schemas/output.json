@@ -1,0 +1,73 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "topics": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "new",
+              "rising",
+              "stable",
+              "falling",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "earlier_average": {
+            "type": "number"
+          },
+          "recent_average": {
+            "type": "number"
+          },
+          "change_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "steps_up": {
+            "type": "integer"
+          },
+          "steps": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "direction",
+          "earlier_average",
+          "recent_average",
+          "change_percent",
+          "steps_up",
+          "steps",
+          "total"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "topics"
+  ],
+  "type": "object"
+}

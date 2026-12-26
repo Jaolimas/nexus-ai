@@ -1,0 +1,107 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "lines": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "expense",
+              "revenue"
+            ],
+            "type": "string"
+          },
+          "planned": {
+            "type": "number"
+          },
+          "actual": {
+            "type": "number"
+          },
+          "variance": {
+            "type": "number"
+          },
+          "variance_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "favorable",
+              "within_tolerance",
+              "unfavorable",
+              "unplanned"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "kind",
+          "planned",
+          "actual",
+          "variance",
+          "variance_percent",
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "planned_expenses": {
+      "type": "number"
+    },
+    "actual_expenses": {
+      "type": "number"
+    },
+    "planned_revenue": {
+      "type": "number"
+    },
+    "actual_revenue": {
+      "type": "number"
+    },
+    "planned_result": {
+      "type": "number"
+    },
+    "actual_result": {
+      "type": "number"
+    },
+    "needs_attention": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "currency",
+    "lines",
+    "planned_expenses",
+    "actual_expenses",
+    "planned_revenue",
+    "actual_revenue",
+    "planned_result",
+    "actual_result",
+    "needs_attention"
+  ],
+  "type": "object"
+}

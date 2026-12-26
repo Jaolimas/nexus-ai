@@ -1,0 +1,9 @@
+id: copywriting
+name: Redação comercial
+version: 1
+category: marketing
+owner: MAR-004
+description: >-
+  Confere textos comerciais: tamanho por canal, números sem fonte, promessas sem prova e termos proibidos.
+permissions: []
+check_numbers: false

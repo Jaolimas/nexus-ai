@@ -1,0 +1,9 @@
+id: contract_review
+name: Triagem de contratos
+version: 1
+category: governance
+owner: LEG-001
+description: >-
+  Localiza as cláusulas comuns de um contrato, lista as ausentes e destaca trechos que pedem atenção.
+permissions: []
+check_numbers: false

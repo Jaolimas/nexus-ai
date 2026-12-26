@@ -1,0 +1,14 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "terms": [
+      "multa",
+      "garantia"
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Contrato de serviço entre a contratante e a Exemplo Ltda., CNPJ 11.222.333/0001-81. O valor mensal é de R$ 1.500,00, com vencimento em 10/02/2027. O atraso gera multa de 2%. A vigência vai até 31 de dezembro de 2027. Contato: contratos@exemplo.test."
+  }
+}

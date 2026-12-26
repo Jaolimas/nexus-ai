@@ -1,0 +1,9 @@
+id: quality_assurance
+name: Controle de qualidade
+version: 1
+category: technology
+owner: TECH-003
+description: >-
+  Mede a cobertura de testes por requisito e diz se há evidência para liberar uma entrega.
+permissions: []
+check_numbers: false

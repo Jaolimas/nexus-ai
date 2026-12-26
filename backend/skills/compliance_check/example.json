@@ -1,0 +1,22 @@
+{
+  "arguments": {
+    "items": [
+      {
+        "rule": "Reembolso exige nota fiscal",
+        "rule_quote": "reembolso exige nota fiscal",
+        "practice": "O pedido 7 foi pago sem nota",
+        "practice_quote": "pedido 7 foi pago sem nota fiscal",
+        "verdict": "violates",
+        "sources": [
+          "R1",
+          "R2"
+        ]
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Confira os reembolsos.",
+    "R1": "Todo reembolso exige nota fiscal.",
+    "R2": "O pedido 7 foi pago sem nota fiscal."
+  }
+}

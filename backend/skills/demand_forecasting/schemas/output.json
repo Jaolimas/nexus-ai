@@ -1,0 +1,83 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "item": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "compared": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "average_error": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "method",
+          "average_error"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "average_demand": {
+      "type": "number"
+    },
+    "periods_without_demand": {
+      "type": "integer"
+    },
+    "projection": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "period": {
+            "type": "integer"
+          },
+          "units": {
+            "type": "number"
+          },
+          "low": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "period",
+          "units",
+          "low",
+          "high"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "total_units": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "notes",
+    "item",
+    "method",
+    "compared",
+    "average_demand",
+    "periods_without_demand",
+    "projection",
+    "total_units"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,9 @@
+id: web_research
+name: Pesquisa em fontes
+version: 1
+category: data
+owner: MKT-001
+description: >-
+  Organiza achados de várias fontes por pergunta e mostra o que ficou sem resposta, sem confirmação ou desatualizado.
+permissions: []
+check_numbers: false

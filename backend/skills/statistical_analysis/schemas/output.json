@@ -1,0 +1,147 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "samples": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "mean": {
+            "type": "number"
+          },
+          "median": {
+            "type": "number"
+          },
+          "standard_deviation": {
+            "type": "number"
+          },
+          "minimum": {
+            "type": "number"
+          },
+          "maximum": {
+            "type": "number"
+          },
+          "first_quartile": {
+            "type": "number"
+          },
+          "third_quartile": {
+            "type": "number"
+          },
+          "mean_low": {
+            "type": "number"
+          },
+          "mean_high": {
+            "type": "number"
+          },
+          "outliers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "count",
+          "mean",
+          "median",
+          "standard_deviation",
+          "minimum",
+          "maximum",
+          "first_quartile",
+          "third_quartile",
+          "mean_low",
+          "mean_high",
+          "outliers"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "test": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "difference",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            "estimate": {
+              "type": "number"
+            },
+            "low": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "high": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "p_value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "significant": {
+              "type": "boolean"
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "estimate",
+            "low",
+            "high",
+            "p_value",
+            "significant",
+            "reading"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "notes",
+    "samples",
+    "test"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,96 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "offers": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "supplier": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "packages": {
+            "type": "number"
+          },
+          "total_cost": {
+            "type": "number"
+          },
+          "cost_per_needed_unit": {
+            "type": "number"
+          },
+          "leftover_units": {
+            "type": "number"
+          },
+          "above_cheapest_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meets_deadline": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "supplier",
+          "position",
+          "packages",
+          "total_cost",
+          "cost_per_needed_unit",
+          "leftover_units",
+          "above_cheapest_percent",
+          "meets_deadline"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "cheapest": {
+      "type": "string"
+    },
+    "cheapest_within_deadline": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "possible_saving": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "notes",
+    "currency",
+    "offers",
+    "cheapest",
+    "cheapest_within_deadline",
+    "possible_saving"
+  ],
+  "type": "object"
+}

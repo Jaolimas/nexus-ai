@@ -1,0 +1,36 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "currency": "BRL",
+    "opening_cash": 5000,
+    "discount_rate_percent": 1,
+    "periods": [
+      {
+        "label": "Mês 1",
+        "revenue": 0,
+        "variable_costs": 0,
+        "fixed_costs": 2000,
+        "investment": 4000
+      },
+      {
+        "label": "Mês 2",
+        "revenue": 6000,
+        "variable_costs": 1800,
+        "fixed_costs": 2000,
+        "investment": 0
+      },
+      {
+        "label": "Mês 3",
+        "revenue": 9000,
+        "variable_costs": 2700,
+        "fixed_costs": 2000,
+        "investment": 0
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Caixa de R$ 5.000 e taxa de 1% ao mês. Mês 1: sem receita, fixos de 2.000 e investimento de 4.000. Mês 2: receita de 6.000, variáveis de 1.800, fixos de 2.000. Mês 3: receita de 9.000, variáveis de 2.700, fixos de 2.000."
+  }
+}

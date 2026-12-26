@@ -1,0 +1,74 @@
+code: financial-health
+version: 1
+name: Saúde financeira
+purpose: Lê os seus números e mostra receita, despesas, margens, caixa e o que está fora do normal.
+deliverable: Diagnóstico com indicadores, anomalias e projeções, quando houver histórico.
+goal: Avaliar a saúde financeira da empresa com os números abaixo, sem supor o que não foi informado.
+reporter: EXEC-003
+notice: Tire números de conta bancária, CPF e senhas antes de colar. Para dados reservados, envie um documento confidencial à base e cite o nome dele aqui.
+inputs:
+  - id: numbers
+    label: Números
+    hint: Receitas, despesas e saldos por mês. Pode colar uma tabela ou citar um documento da base.
+    example: "Outubro: receita 42.000, despesas 35.500. Novembro: receita 45.000, despesas 39.200."
+    long: true
+  - id: bills
+    label: Contas a pagar e a receber
+    hint: Vencimento, valor e situação de cada uma.
+    example: "A pagar: aluguel 3.200, vence 05/01. A receber: pedido 118, 1.900, venceu 10/12."
+    required: false
+    long: true
+  - id: plan
+    label: Orçamento planejado
+    hint: Quanto você pretendia gastar e receber.
+    required: false
+    long: true
+tasks:
+  - key: T1
+    title: Receita, despesas e margens
+    agent: FIN-001
+    objective: Calcule receita, despesas, resultado e margem por período e explique o que mais pesou na mudança.
+    criteria:
+      - Todo número vem do pedido, de um documento ou de uma conta mostrada.
+      - Separa o que os dados mostram do que é suposição.
+  - key: T2
+    title: Contas a pagar
+    agent: FIN-002
+    objective: Organize as contas a pagar por vencimento e aponte atrasos, repetições e valores fora do comum. Se não houver contas, diga o que falta.
+    criteria:
+      - Cada conta citada existe no pedido ou em um documento.
+      - Os alertas dizem a conta e o motivo.
+    required: false
+  - key: T3
+    title: Contas a receber
+    agent: FIN-003
+    objective: Organize os valores a receber por atraso e mostre quanto depende de poucos clientes. Se não houver valores, diga o que falta.
+    criteria:
+      - Cada valor citado existe no pedido ou em um documento.
+      - Nada em atraso é contado como recebido.
+    required: false
+  - key: T4
+    title: Planejado e realizado
+    agent: FIN-004
+    objective: Compare o orçamento planejado com o realizado, do maior desvio para o menor. Se não houver orçamento, diga o que falta para comparar.
+    criteria:
+      - Os desvios aparecem em dinheiro e em porcentagem, ou a falta do orçamento está dita.
+      - Os ajustes sugeridos mostram o efeito esperado.
+    required: false
+  - key: T5
+    title: Projeção de caixa
+    agent: FIN-005
+    objective: Projete o caixa em cenários se houver histórico suficiente. Se não houver, diga quantos períodos faltam em vez de estimar.
+    criteria:
+      - Premissas e fatos estão separados.
+      - Não há projeção sem histórico que a sustente.
+    depends_on: [T1]
+    required: false
+  - key: T6
+    title: Revisão independente
+    agent: AUD-001
+    objective: Confira a análise de receita, despesas e margens contra os números do pedido e aponte inconsistências e riscos de controle.
+    criteria:
+      - Diz quais números foram conferidos e o resultado.
+      - Cada inconsistência tem evidência e efeito.
+    depends_on: [T1]

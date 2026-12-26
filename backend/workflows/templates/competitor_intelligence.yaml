@@ -1,0 +1,63 @@
+code: competitor-intelligence
+version: 1
+name: Análise de concorrentes
+purpose: Compara a sua oferta com a dos concorrentes a partir de páginas públicas e notícias.
+deliverable: Quadro de concorrentes, preços públicos, posicionamento e mudanças recentes.
+goal: Comparar a nossa oferta com a dos concorrentes abaixo, só com informação pública.
+reporter: AUD-004
+inputs:
+  - id: offer
+    label: A sua oferta
+    hint: O que você vende, por quanto e para quem.
+    example: Assinatura de café especial, R$ 59 por mês, frete incluso
+    long: true
+  - id: competitors
+    label: Concorrentes
+    hint: O endereço das páginas que os agentes devem ler, um por linha. Eles não abrem outros endereços.
+    example: https://exemplo.com/assinatura
+    long: true
+  - id: keyword
+    label: Termo de busca
+    hint: O que o cliente digitaria para encontrar você.
+    example: assinatura de café
+    required: false
+tasks:
+  - key: T1
+    title: Contexto do setor
+    agent: MKT-001
+    objective: Dê o contexto do setor em que esses concorrentes atuam, com indicadores oficiais e notícias recentes.
+    criteria:
+      - Cada afirmação sobre o setor tem fonte e data, ou está marcada como hipótese.
+    required: false
+  - key: T2
+    title: Comparação das ofertas
+    agent: MKT-002
+    objective: Leia as páginas indicadas e compare oferta, preço público e posicionamento com a nossa, usando os mesmos critérios para todos.
+    criteria:
+      - Cada dado de concorrente aponta para a página lida.
+      - Página que não abriu ou preço que não aparece está dito, sem suposição.
+      - Mostra onde a nossa oferta perde e onde ganha.
+  - key: T3
+    title: Mudanças recentes
+    agent: MKT-003
+    objective: Procure em notícias mudanças recentes destes concorrentes ou do setor que afetem a nossa oferta.
+    criteria:
+      - Cada mudança tem veículo e data, ou a busca sem resultado está dita.
+    required: false
+  - key: T4
+    title: Presença nas buscas
+    agent: MAR-002
+    objective: Audite as páginas dos concorrentes e diga o que eles fazem melhor para serem encontrados. Use o termo de busca do pedido, se houver.
+    criteria:
+      - Cada observação aponta para a página auditada.
+      - Não afirma posição nem volume de busca sem fonte.
+    required: false
+  - key: T5
+    title: Leitura dos preços
+    agent: MKT-005
+    objective: Com os preços encontrados na comparação, mostre onde a nossa oferta se situa e o que a quantidade de dados permite concluir.
+    criteria:
+      - As contas usam só preços da comparação ou do pedido.
+      - Se houver poucos preços, a limitação está dita.
+    depends_on: [T2]
+    required: false

@@ -1,0 +1,29 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "currency": "BRL",
+    "campaigns": [
+      {
+        "name": "Busca",
+        "cost": 500,
+        "impressions": 20000,
+        "clicks": 800,
+        "conversions": 40,
+        "revenue": 2400
+      },
+      {
+        "name": "Social",
+        "cost": 300,
+        "impressions": 50000,
+        "clicks": 600,
+        "conversions": 4,
+        "revenue": 200
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Busca: custo 500, 20000 impressões, 800 cliques, 40 conversões, receita 2400. Social: custo 300, 50000 impressões, 600 cliques, 4 conversões, receita 200."
+  }
+}

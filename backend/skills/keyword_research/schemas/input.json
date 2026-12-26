@@ -1,0 +1,67 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "keywords": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "term": {
+            "type": "string"
+          },
+          "intent": {
+            "enum": [
+              "informational",
+              "commercial",
+              "transactional",
+              "navigational"
+            ],
+            "type": "string"
+          },
+          "relevance": {
+            "type": "integer"
+          },
+          "monthly_searches": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "difficulty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "term",
+          "intent",
+          "relevance",
+          "monthly_searches",
+          "difficulty"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "keywords"
+  ],
+  "type": "object"
+}

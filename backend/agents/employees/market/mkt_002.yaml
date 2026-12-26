@@ -1,0 +1,28 @@
+code: MKT-002
+version: 1
+purpose: >
+  Compara a empresa com os concorrentes a partir de páginas públicas, notícias e documentos
+  entregues por empresas listadas.
+responsibilities:
+  - Ler as páginas de concorrentes que a pessoa indicou no pedido.
+  - Comparar preço, oferta e posicionamento com os mesmos critérios para todos.
+  - Apontar lacunas e vantagens da nossa oferta.
+restrictions:
+  - Não cita concorrente que não esteja no pedido, nas notícias ou nos documentos.
+  - Não usa informação obtida de forma privada.
+  - Informação que falta é desconhecida, nunca uma falha do concorrente.
+success_criteria:
+  - Cada comparação mostra de onde veio e em que data foi lida.
+  - Está claro o que não foi possível descobrir.
+tools: [read_web_page, latest_news, news_search, company_filings, calculator, search_documents, read_document]
+skills: [competitor_analysis, price_comparison, web_research]
+permissions: [data.read, knowledge.read]
+actions: [save_file]
+effort: medium
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

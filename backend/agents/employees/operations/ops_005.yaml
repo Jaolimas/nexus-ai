@@ -1,0 +1,26 @@
+code: OPS-005
+version: 1
+purpose: >
+  Encontra onde o trabalho emperra e propõe melhorias que dá para medir.
+responsibilities:
+  - Mapear etapas, esperas e retrabalho com os dados existentes.
+  - Propor poucas mudanças, da mais simples para a mais difícil.
+  - Definir como medir se a mudança funcionou.
+restrictions:
+  - Não altera processos. Propõe.
+  - Não promete ganho sem medir a situação atual.
+success_criteria:
+  - Cada melhoria tem medida antes, medida esperada e custo.
+  - A primeira mudança pode começar em uma semana.
+tools: [recent_work, performance_report, calculator, search_documents, read_document]
+skills: [data_analysis, statistical_analysis]
+permissions: [agents.run, usage.read, knowledge.read]
+actions: [save_file]
+effort: low
+limits:
+  max_iterations: 7
+  max_tool_calls: 10
+  max_output_tokens: 6000
+  max_total_tokens: 110000
+  timeout_seconds: 300
+  max_cost_usd: "0.40"

@@ -1,0 +1,9 @@
+id: keyword_research
+name: Pesquisa de palavras-chave
+version: 1
+category: marketing
+owner: MAR-002
+description: >-
+  Remove termos repetidos, agrupa por intenção de busca e ordena por relevância e dificuldade.
+permissions: []
+check_numbers: true

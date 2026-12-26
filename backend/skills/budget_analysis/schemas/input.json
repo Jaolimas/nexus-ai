@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "tolerance_percent": {
+      "type": "number"
+    },
+    "lines": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "expense",
+              "revenue"
+            ],
+            "type": "string"
+          },
+          "planned": {
+            "type": "number"
+          },
+          "actual": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "category",
+          "kind",
+          "planned",
+          "actual"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "currency",
+    "tolerance_percent",
+    "lines"
+  ],
+  "type": "object"
+}

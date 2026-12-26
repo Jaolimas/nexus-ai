@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "units_needed": {
+      "type": "number"
+    },
+    "deadline_days": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "offers": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "supplier": {
+            "type": "string"
+          },
+          "package_price": {
+            "type": "number"
+          },
+          "units_per_package": {
+            "type": "number"
+          },
+          "shipping": {
+            "type": "number"
+          },
+          "tax_percent": {
+            "type": "number"
+          },
+          "delivery_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "supplier",
+          "package_price",
+          "units_per_package",
+          "shipping",
+          "tax_percent",
+          "delivery_days"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "currency",
+    "units_needed",
+    "deadline_days",
+    "offers"
+  ],
+  "type": "object"
+}

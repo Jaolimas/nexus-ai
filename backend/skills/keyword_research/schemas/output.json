@@ -1,0 +1,115 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "keywords": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "term": {
+            "type": "string"
+          },
+          "intent": {
+            "enum": [
+              "informational",
+              "commercial",
+              "transactional",
+              "navigational"
+            ],
+            "type": "string"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "priority": {
+            "type": "number"
+          },
+          "long_tail": {
+            "type": "boolean"
+          },
+          "monthly_searches": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "difficulty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "term",
+          "intent",
+          "position",
+          "priority",
+          "long_tail",
+          "monthly_searches",
+          "difficulty"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "groups": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "intent": {
+            "enum": [
+              "informational",
+              "commercial",
+              "transactional",
+              "navigational"
+            ],
+            "type": "string"
+          },
+          "terms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "intent",
+          "terms"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "duplicates": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "without_volume": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "notes",
+    "keywords",
+    "groups",
+    "duplicates",
+    "without_volume"
+  ],
+  "type": "object"
+}

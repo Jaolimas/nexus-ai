@@ -1,0 +1,31 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "currency": "BRL",
+    "units_needed": 250,
+    "deadline_days": 10,
+    "offers": [
+      {
+        "supplier": "Fornecedor A",
+        "package_price": 90,
+        "units_per_package": 100,
+        "shipping": 35,
+        "tax_percent": 0,
+        "delivery_days": 15
+      },
+      {
+        "supplier": "Fornecedor B",
+        "package_price": 52,
+        "units_per_package": 50,
+        "shipping": 20,
+        "tax_percent": 0,
+        "delivery_days": 5
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Preciso de 250 unidades em até 10 dias. A: pacote de 100 por 90, frete 35, 15 dias. B: pacote de 50 por 52, frete 20, 5 dias."
+  }
+}

@@ -1,0 +1,9 @@
+id: fact_checking
+name: Verificação de afirmações
+version: 1
+category: governance
+owner: AUD-002
+description: >-
+  Confere se o trecho e os números de cada afirmação estão mesmo na fonte citada.
+permissions: []
+check_numbers: false

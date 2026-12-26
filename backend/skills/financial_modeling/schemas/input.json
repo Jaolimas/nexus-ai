@@ -1,0 +1,66 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "opening_cash": {
+      "type": "number"
+    },
+    "discount_rate_percent": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "periods": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "revenue": {
+            "type": "number"
+          },
+          "variable_costs": {
+            "type": "number"
+          },
+          "fixed_costs": {
+            "type": "number"
+          },
+          "investment": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "revenue",
+          "variable_costs",
+          "fixed_costs",
+          "investment"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "currency",
+    "opening_cash",
+    "discount_rate_percent",
+    "periods"
+  ],
+  "type": "object"
+}

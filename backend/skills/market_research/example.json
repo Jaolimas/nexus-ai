@@ -1,0 +1,44 @@
+{
+  "arguments": {
+    "sources": [
+      "pedido"
+    ],
+    "currency": "BRL",
+    "unit": "domicílios",
+    "universe": 80000,
+    "filters": [
+      {
+        "name": "Renda alvo",
+        "percent": 25
+      },
+      {
+        "name": "Compra on-line",
+        "percent": 40
+      }
+    ],
+    "yearly_spend": 300,
+    "shares": [
+      {
+        "name": "Empresa A",
+        "percent": 50
+      },
+      {
+        "name": "Empresa B",
+        "percent": 30
+      }
+    ],
+    "history": [
+      {
+        "period": "2024",
+        "value": 100
+      },
+      {
+        "period": "2026",
+        "value": 121
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. São 80.000 domicílios; 25% têm a renda alvo e 40% compram on-line. Gasto anual de 300. Empresa A tem 50% e B tem 30%. Índice: 100 em 2024 e 121 em 2026."
+  }
+}

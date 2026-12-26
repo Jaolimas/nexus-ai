@@ -1,0 +1,9 @@
+id: supplier_research
+name: Pesquisa de fornecedores
+version: 1
+category: operations
+owner: OPS-002
+description: >-
+  Ordena fornecedores por preço, entrega e prazo de pagamento, e exclui quem falha em uma exigência.
+permissions: []
+check_numbers: true

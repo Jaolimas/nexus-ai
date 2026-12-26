@@ -1,0 +1,37 @@
+{
+  "arguments": {
+    "requirements": [
+      "Tem loja física"
+    ],
+    "candidates": [
+      {
+        "company": "Padaria Sol",
+        "segment": "Padarias",
+        "quote": "Padaria Sol abriu a terceira loja",
+        "contact": "contato@padariasol.example",
+        "meets": [
+          true
+        ],
+        "sources": [
+          "R1"
+        ]
+      },
+      {
+        "company": "Mercado Lua",
+        "segment": "Mercados",
+        "quote": "Mercado Lua vai contratar",
+        "contact": null,
+        "meets": [
+          null
+        ],
+        "sources": [
+          "R1"
+        ]
+      }
+    ]
+  },
+  "texts": {
+    "pedido": "Demonstração. Encontre comércios de bairro.",
+    "R1": "A Padaria Sol abriu a terceira loja. O Mercado Lua cresceu."
+  }
+}

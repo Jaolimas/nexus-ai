@@ -1,0 +1,94 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "average_error": {
+      "type": "number"
+    },
+    "tested_periods": {
+      "type": "integer"
+    },
+    "projection": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "period": {
+            "type": "integer"
+          },
+          "value": {
+            "type": "number"
+          },
+          "low": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "period",
+          "value",
+          "low",
+          "high"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "total": {
+      "type": "number"
+    },
+    "scenarios": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "growth_percent": {
+            "type": "number"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "growth_percent",
+          "values",
+          "total"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "currency",
+    "method",
+    "average_error",
+    "tested_periods",
+    "projection",
+    "total",
+    "scenarios"
+  ],
+  "type": "object"
+}

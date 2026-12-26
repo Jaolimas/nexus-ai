@@ -1,0 +1,129 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "questions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "coverage": {
+            "enum": [
+              "none",
+              "single",
+              "multiple"
+            ],
+            "type": "string"
+          },
+          "publishers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "question",
+          "coverage",
+          "publishers"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "type": "integer"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "published_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "age_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outdated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "question",
+          "statement",
+          "publisher",
+          "published_on",
+          "age_days",
+          "outdated",
+          "verified",
+          "sources"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "unanswered": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "to_review": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes",
+    "questions",
+    "findings",
+    "unanswered",
+    "to_review"
+  ],
+  "type": "object"
+}

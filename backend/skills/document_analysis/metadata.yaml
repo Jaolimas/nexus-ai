@@ -1,0 +1,9 @@
+id: document_analysis
+name: Análise de documentos
+version: 1
+category: governance
+owner: LEG-001
+description: >-
+  Extrai de um texto já consultado as datas, valores, contatos, compromissos e termos procurados.
+permissions: []
+check_numbers: false

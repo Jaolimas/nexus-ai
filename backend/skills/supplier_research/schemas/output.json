@@ -1,0 +1,73 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "suppliers": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "eligible",
+              "to_confirm",
+              "excluded"
+            ],
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          },
+          "known_percent": {
+            "type": "number"
+          },
+          "fails": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "to_confirm": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "score",
+          "known_percent",
+          "fails",
+          "to_confirm"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "best": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "notes",
+    "suppliers",
+    "best"
+  ],
+  "type": "object"
+}
