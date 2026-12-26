@@ -10,4 +10,8 @@ Data: 26/12/2026
 
 **Uma biblioteca vai junto.** O `postgres.exe` do pacote `pixeltable-pgserver` 0.7.2 precisa da `libwinpthread-1.dll`, que o pacote não inclui. Ela costuma vir com o Git, e por isso a falta não aparecia nos testes. A cópia em `scripts/windows/bin` é a do Git para Windows 2.55.0.3, com licença que permite redistribuir. Um teste confere o SHA-256 e outro abre o PostgreSQL sem o Git no caminho.
 
+**Banco isolado.** No Windows, o PostgreSQL roda em um terminal próprio e invisível. Antes, fechar o terminal da NEXUS derrubava só parte dele, e um processo órfão prendia a porta 55432. Se isso ainda acontecer, a abertura encerra o que restou, só quando a porta pertence ao servidor registrado na pasta de dados.
+
+**Várias cópias, os mesmos dados.** A chave que protege sessões e segundo fator fica em `~/.nexus-ai/secret-key`, junto do banco. Uma segunda cópia do programa usa a mesma.
+
 **Limites.** O Windows avisa que o arquivo veio da internet. Só o Windows de 64 bits (x64) foi testado. macOS e Linux seguem por comandos.

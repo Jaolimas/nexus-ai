@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts import desktop
+from scripts import desktop, dev, local_services
 from scripts.local_services import WINDOWS_LIBRARIES, LocalPostgres, library_environment
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -75,3 +75,26 @@ def test_app_window_uses_its_own_profile(monkeypatch: pytest.MonkeyPatch, tmp_pa
     desktop.open_app_window(demo=True)
     assert f"--app={desktop.APP_URL}" in commands[0]
     assert f"--user-data-dir={tmp_path / 'window-demo'}" in commands[0]
+
+
+def test_a_second_copy_reuses_the_key_of_the_same_data(tmp_path: Path) -> None:
+    assert dev.shared_secret_key(tmp_path, "chave-atual") == "chave-atual"
+    assert dev.shared_secret_key(tmp_path) == "chave-atual"
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="usa os processos do Windows")
+def test_only_ends_the_server_of_our_own_data(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    server = LocalPostgres(tmp_path, 1)
+    (tmp_path / "postgres-18").mkdir()
+    (tmp_path / "postgres-18" / "postmaster.pid").write_text("123\n", encoding="utf-8")
+    ended: list[str] = []
+    monkeypatch.setattr(local_services, "postgres_family", lambda _pid: ["456"])
+    monkeypatch.setattr(local_services, "_windows_output", lambda *args: ended.append(args[-1]))
+    monkeypatch.setattr(local_services, "port_owner", lambda _port: "999")
+    server._end_stuck_server()
+    assert ended == []
+    monkeypatch.setattr(local_services, "port_owner", lambda _port: "123")
+    server._end_stuck_server()
+    assert ended == ["456"]

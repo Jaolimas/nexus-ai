@@ -52,11 +52,20 @@ CREDENTIALS = (
 )
 
 
-def write_env(postgres: LocalPostgres) -> None:
+def shared_secret_key(folder: Path, current: str | None = None) -> str:
+    """A chave fica junto dos dados: outra cópia do programa precisa da mesma para lê-los."""
+    key_file = folder / "secret-key"
+    if not key_file.exists():
+        key_file.write_text(current or secrets.token_urlsafe(48), encoding="ascii")
+        key_file.chmod(0o600)
+    return key_file.read_text(encoding="ascii")
+
+
+def write_env(postgres: LocalPostgres, secret_key: str) -> None:
     ENV_FILE.write_text(
         "# Gerado por `npm run dev` para uso local sem Docker. Não commite.\n"
         "APP_ENV=development\n"
-        f"APP_SECRET_KEY={secrets.token_urlsafe(48)}\n"
+        f"APP_SECRET_KEY={secret_key}\n"
         f"FRONTEND_URL=http://localhost:{WEB_PORT}\n"
         f"API_BASE_URL=http://127.0.0.1:{API_PORT}\n"
         f"DATABASE_URL={postgres.url}\n"
@@ -96,14 +105,10 @@ def stop_tree(process: "subprocess.Popen[bytes]") -> None:
 
 def use_demo(postgres: LocalPostgres, folder: Path) -> None:
     """Outro banco, outra chave e nenhuma credencial do .env: nada se mistura com os seus dados."""
-    key_file = folder / "secret-key"
-    if not key_file.exists():
-        key_file.write_text(secrets.token_urlsafe(48), encoding="ascii")
-        key_file.chmod(0o600)
     os.environ.update(
         APP_ENV="development",
         DEMO_MODE="true",
-        APP_SECRET_KEY=key_file.read_text(encoding="ascii"),
+        APP_SECRET_KEY=shared_secret_key(folder),
         DATABASE_URL=postgres.url,
         MIGRATION_DATABASE_URL=" ",
         REDIS_URL=f"redis://127.0.0.1:{DEMO_REDIS_PORT}/0",
@@ -184,11 +189,12 @@ def main(argv: list[str] | None = None) -> int:
         elif not ENV_FILE.exists():
             postgres_started = True
             postgres.start()
-            write_env(postgres)
+            write_env(postgres, shared_secret_key(folder))
         settings = get_settings()
         if not demo and urlsplit(settings.database_url.get_secret_value()).port == PG_PORT:
             postgres_started = True
             postgres.start()
+            shared_secret_key(folder, settings.app_secret_key.get_secret_value())
         redis_port = urlsplit(settings.redis_url.get_secret_value()).port
         if redis_port in (REDIS_PORT, DEMO_REDIS_PORT):
             emulator = start_redis_emulator(redis_port)

@@ -37,6 +37,39 @@ def is_listening(port: int) -> bool:
         return probe.connect_ex(("127.0.0.1", port)) == 0
 
 
+def _windows_output(*command: str) -> str:
+    flags = 0
+    if sys.platform == "win32":
+        flags = subprocess.CREATE_NO_WINDOW
+    return subprocess.run(
+        command,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        errors="replace",
+        creationflags=flags,
+        check=False,
+    ).stdout
+
+
+def port_owner(port: int) -> str | None:
+    for line in _windows_output("netstat", "-ano", "-p", "TCP").splitlines():
+        parts = line.split()
+        # Endereço remoto com porta 0 é quem escuta; o nome do estado muda com o idioma do Windows.
+        if len(parts) >= 5 and parts[1] == f"127.0.0.1:{port}" and parts[2].endswith(":0"):
+            return parts[-1]
+    return None
+
+
+def postgres_family(pid: str) -> list[str]:
+    """O servidor e os filhos dele. Um filho órfão mantém a porta ocupada em nome do pai morto."""
+    query = (
+        "Get-CimInstance Win32_Process -Filter \"Name='postgres.exe' and "
+        f'(ProcessId={int(pid)} or ParentProcessId={int(pid)})" | ForEach-Object ProcessId'
+    )
+    return _windows_output("powershell", "-NoProfile", "-Command", query).split()
+
+
 def free_port() -> int:
     """Uma porta livre, sorteada fora da faixa que o sistema distribui em sequência.
 
@@ -78,12 +111,17 @@ class LocalPostgres:
 
     def _run(self, name: str, *args: str) -> int:
         # Sem pipes: o servidor herdaria os descritores e a leitura nunca terminaria.
+        flags = 0
+        if sys.platform == "win32":
+            # Terminal próprio e invisível: fechar o de quem abriu derrubaria o banco pela metade.
+            flags = subprocess.CREATE_NO_WINDOW
         return subprocess.run(
             [self.binary(name), *args],
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             env=library_environment(),
+            creationflags=flags,
             check=False,
         ).returncode
 
@@ -106,6 +144,8 @@ class LocalPostgres:
         data = str(self._data)
         if self._run("pg_ctl", "-D", data, "status") != 0:
             if is_listening(self._port):
+                self._end_stuck_server()
+            if is_listening(self._port):
                 raise SystemExit(f"A porta {self._port} já está em uso por outro programa.")
             options = f"-p {self._port} -c listen_addresses=127.0.0.1"
             if not self._durable:
@@ -116,6 +156,26 @@ class LocalPostgres:
             if started != 0:
                 raise SystemExit(f"O PostgreSQL local não iniciou. Veja {self._log}")
         self._ensure_database()
+
+    def _end_stuck_server(self) -> None:
+        """Encerra um PostgreSQL nosso que travou: segura a porta, mas não responde.
+
+        Só age se quem ocupa a porta for o servidor registrado na nossa pasta de dados, e só sobre
+        processos postgres.exe. O banco se recupera ao abrir, pelo registro de transações.
+        """
+        if sys.platform != "win32":
+            return
+        try:
+            pid = (self._data / "postmaster.pid").read_text(encoding="utf-8").splitlines()[0]
+        except (OSError, IndexError):
+            return
+        if not pid.isdigit() or port_owner(self._port) != pid:
+            return
+        for member in postgres_family(pid):
+            _windows_output("taskkill", "/F", "/PID", member)
+        deadline = time.monotonic() + 10
+        while is_listening(self._port) and time.monotonic() < deadline:
+            time.sleep(0.2)
 
     def _ensure_database(self) -> None:
         import psycopg
