@@ -144,7 +144,10 @@ def _version(path: Path) -> list[int]:
 
 
 def _no_window() -> int:
-    return subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
+    # Um `if`, e não uma expressão: só assim o mypy ignora no Linux o que só existe no Windows.
+    if sys.platform == "win32":
+        return subprocess.CREATE_NO_WINDOW
+    return 0
 
 
 def _arguments(request: ModelRequest) -> list[str]:
