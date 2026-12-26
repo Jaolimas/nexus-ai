@@ -62,18 +62,26 @@ jobs:
         run: |
           # Sem o Git no caminho, como em um computador comum.
           $env:Path = "$env:SystemRoot\System32;$env:SystemRoot;$(Split-Path (Get-Command node).Source)"
-          $launcher = "-NoProfile -ExecutionPolicy Bypass -File scripts\windows\nexus.ps1 -Yes -Action demo"
-          Start-Process powershell.exe $launcher -RedirectStandardOutput demo.log -RedirectStandardError demo-erros.log
+          $app = Start-Process .venv\Scripts\pythonw.exe "-m scripts.desktop --demo" -PassThru
+          $opened = $false
           foreach ($attempt in 1..60) {
             try {
               $options = Invoke-RestMethod http://127.0.0.1:8000/api/v1/auth/options -TimeoutSec 5
               $page = Invoke-WebRequest http://localhost:3000/login -UseBasicParsing -TimeoutSec 60
-              if ($options.demo -and $page.StatusCode -eq 200) { "A demonstração abriu."; exit 0 }
+              if ($options.demo -and $page.StatusCode -eq 200) { $opened = $true; break }
             }
             catch { Start-Sleep 3 }
           }
-          Get-Content demo.log, demo-erros.log -Tail 60
-          exit 1
+          if (-not $opened) { Get-Content ~\.nexus-ai\app-demo.log -Tail 60; exit 1 }
+          "A demonstração abriu."
+          # Se o aplicativo cair, os serviços também precisam parar.
+          Get-Process pythonw | Stop-Process -Force
+          foreach ($attempt in 1..30) {
+            $left = Get-NetTCPConnection -State Listen -LocalPort 3000, 8000, 55433 -ErrorAction SilentlyContinue
+            if (-not $left) { "Tudo encerrado."; exit 0 }
+            Start-Sleep 1
+          }
+          throw "Serviços continuaram rodando."
 
   # A mesma composição da produção, com um certificado local.
   deploy:

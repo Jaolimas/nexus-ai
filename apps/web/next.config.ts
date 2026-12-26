@@ -15,7 +15,8 @@ const config: NextConfig = {
   // Servidor com só o necessário, para a imagem de produção.
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../.."),
-  devIndicators: { position: "bottom-right" },
+  // No aplicativo, o botão de desenvolvimento do Next só confundiria.
+  devIndicators: process.env.NEXUS_DESKTOP ? false : { position: "bottom-right" },
   turbopack: { root: path.join(__dirname, "../..") },
   // O navegador só fala com esta origem; a API não precisa de CORS.
   rewrites: async () => [{ source: "/api/:path*", destination: `${apiBaseUrl}/api/:path*` }],

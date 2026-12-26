@@ -1,7 +1,6 @@
-﻿# Instala e abre a NEXUS AI no Windows, sem precisar digitar comandos.
-# Chamado por "Instalar-NEXUS.cmd" e pelos atalhos que ele cria.
+﻿# Instala a NEXUS AI no Windows, sem precisar digitar comandos. Chamado por "Instalar-NEXUS.cmd".
+# Os atalhos que ele cria abrem o aplicativo, scripts/desktop.py, sem esta janela.
 param(
-    [ValidateSet("install", "open", "demo")][string]$Action = "install",
     # Responde sim às perguntas e não espera uma tecla no fim. Usado no teste automático.
     [switch]$Yes,
     [switch]$NoShortcuts
@@ -10,6 +9,7 @@ param(
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $Python = Join-Path $Root ".venv\Scripts\python.exe"
+$App = Join-Path $Root ".venv\Scripts\pythonw.exe"
 $Marker = Join-Path $Root ".venv\nexus-installed"
 $MinimumNode = [version]"22.22.2"
 Set-Location -LiteralPath $Root
@@ -85,10 +85,10 @@ function Install-Nexus {
 function New-Shortcuts {
     $desktop = [Environment]::GetFolderPath("Desktop")
     $shell = New-Object -ComObject WScript.Shell
-    foreach ($item in @(@("NEXUS AI", "open"), @("NEXUS AI (demonstração)", "demo"))) {
+    foreach ($item in @(@("NEXUS AI", ""), @("NEXUS AI (demonstração)", " --demo"))) {
         $link = $shell.CreateShortcut((Join-Path $desktop "$($item[0]).lnk"))
-        $link.TargetPath = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
-        $link.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Action $($item[1])"
+        $link.TargetPath = $App
+        $link.Arguments = "-m scripts.desktop$($item[1])"
         $link.WorkingDirectory = $Root
         $link.IconLocation = Join-Path $PSScriptRoot "nexus.ico"
         $link.Save()
@@ -96,45 +96,16 @@ function New-Shortcuts {
     Write-Host "Criei dois atalhos na área de trabalho: NEXUS AI e NEXUS AI (demonstração)."
 }
 
-function Get-Running {
-    # Devolve "open" ou "demo", conforme o que já está aberto neste computador.
-    try {
-        $options = Invoke-RestMethod "http://127.0.0.1:8000/api/v1/auth/options" -TimeoutSec 3
-        if ($options.demo) { return "demo" }
-        return "open"
-    }
-    catch { return $null }
-}
-
-function Open-Nexus {
-    $running = Get-Running
-    if ($running -eq $Action) {
-        Write-Host "A NEXUS já está aberta. Abrindo o navegador."
-        Start-Process "http://localhost:3000"
-        return
-    }
-    if ($running) { throw "A outra versão da NEXUS está aberta. Feche a janela dela e tente de novo." }
-    if (-not (Test-Installed)) { Install-Nexus }
-    Write-Host "`nAbrindo a NEXUS. Deixe esta janela aberta enquanto usa. Para fechar, aperte Ctrl+C.`n"
-    $arguments = @("-m", "scripts.dev", "--open")
-    if ($Action -eq "demo") { $arguments += "--demo" }
-    & $Python @arguments
-    if ($LASTEXITCODE -ne 0) { throw "A NEXUS parou. Veja a mensagem acima." }
-}
-
 $code = 0
 try {
     $Host.UI.RawUI.WindowTitle = "NEXUS AI"
-    if ($Action -eq "install") {
-        if (-not (Test-Installed)) { Install-Nexus }
-        if (-not $NoShortcuts) { New-Shortcuts }
-        Write-Host "`nPronto. Abra a NEXUS pelo atalho. A demonstração não precisa de conta nem de IA."
-    }
-    else { Open-Nexus }
+    if (-not (Test-Installed)) { Install-Nexus }
+    if (-not $NoShortcuts) { New-Shortcuts }
+    Write-Host "`nPronto. Abra a NEXUS pelo atalho. A demonstração não precisa de conta nem de IA."
 }
 catch {
     Write-Host "`n$($_.Exception.Message)" -ForegroundColor Red
     $code = 1
 }
-if (-not $Yes -and ($code -ne 0 -or $Action -eq "install")) { Read-Host "`nAperte Enter para fechar" | Out-Null }
+if (-not $Yes) { Read-Host "`nAperte Enter para fechar" | Out-Null }
 exit $code

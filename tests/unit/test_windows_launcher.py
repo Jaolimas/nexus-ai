@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts import dev
+from scripts import desktop
 from scripts.local_services import WINDOWS_LIBRARIES, LocalPostgres, library_environment
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,24 +47,31 @@ def test_postgres_runs_on_a_windows_without_git(monkeypatch: pytest.MonkeyPatch)
     assert b"PostgreSQL" in done.stdout
 
 
-def test_first_account_can_be_retried(monkeypatch: pytest.MonkeyPatch) -> None:
-    codes = iter([1, 0])
-    calls: list[list[str]] = []
-
-    def run(command: list[str], *, check: bool) -> "subprocess.CompletedProcess[bytes]":
-        calls.append(command)
-        return subprocess.CompletedProcess(command, next(codes))
-
-    monkeypatch.setattr(subprocess, "run", run)
-    dev.create_first_account()
-    assert len(calls) == 2
-    assert calls[0][-1] == "create-owner"
+def test_error_shows_the_last_line_written_for_people(tmp_path: Path) -> None:
+    log = tmp_path / "app.log"
+    log.write_text(
+        'Traceback\n\x1b[31mA porta 3000 já está em uso.\x1b[0m\n{"level": "info"}\n\n',
+        encoding="utf-8",
+    )
+    assert desktop.last_message(log) == "A porta 3000 já está em uso."
+    assert desktop.last_message(tmp_path / "missing.log") == ""
 
 
-def test_first_account_gives_up_instead_of_looping(monkeypatch: pytest.MonkeyPatch) -> None:
-    def run(command: list[str], *, check: bool) -> "subprocess.CompletedProcess[bytes]":
-        return subprocess.CompletedProcess(command, 1)
+def test_only_one_app_opens_at_a_time() -> None:
+    first = desktop.take_lock()
+    if first is None:
+        pytest.skip("A NEXUS está aberta neste computador.")
+    try:
+        assert desktop.take_lock() is None
+    finally:
+        first.close()
 
-    monkeypatch.setattr(subprocess, "run", run)
-    with pytest.raises(SystemExit, match="A conta não foi criada"):
-        dev.create_first_account()
+
+def test_app_window_uses_its_own_profile(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    commands: list[list[str]] = []
+    monkeypatch.setenv("NEXUS_LOCAL_DIR", str(tmp_path))
+    monkeypatch.setattr(desktop, "find_browser", lambda: "browser.exe")
+    monkeypatch.setattr(subprocess, "Popen", lambda command, **_: commands.append(command))
+    desktop.open_app_window(demo=True)
+    assert f"--app={desktop.APP_URL}" in commands[0]
+    assert f"--user-data-dir={tmp_path / 'window-demo'}" in commands[0]

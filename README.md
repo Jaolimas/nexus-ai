@@ -32,11 +32,11 @@ Não é preciso digitar comandos para instalar:
 
 1. Baixe o [ZIP do projeto](https://github.com/Jaolimas/nexus-ai/archive/refs/heads/main.zip) e escolha **Extrair tudo**.
 2. Na pasta extraída, dê dois cliques em **Instalar-NEXUS.cmd**. Se faltar o Node.js ou o uv, ele pergunta antes de instalar.
-3. Use os atalhos criados na área de trabalho. Os dois ligam tudo e abrem o navegador:
+3. Use os atalhos criados na área de trabalho. A NEXUS abre como aplicativo, em janela própria:
    - **NEXUS AI (demonstração):** empresa fictícia, só leitura, sem conta e sem IA.
-   - **NEXUS AI:** a sua empresa. Na primeira vez, a janela pede nome, e-mail e senha. Para os agentes trabalharem, [ative a IA](#ativar-a-ia) com a sua própria conta.
+   - **NEXUS AI:** a sua empresa. Na primeira vez, ela pede nome, e-mail e senha. Para os agentes trabalharem, [ative a IA](#ativar-a-ia) com a sua própria conta.
 
-Deixe a janela preta aberta enquanto usa. Para fechar a NEXUS, aperte **Ctrl+C** nela. Se mover a pasta, rode o instalador de novo.
+O terminal só aparece durante a instalação. Fechar a janela da NEXUS encerra tudo, e ela avisa antes se os agentes estiverem trabalhando. A janela usa o Edge ou o Chrome, com um perfil separado do seu. Se mover a pasta, rode o instalador de novo.
 
 O Windows pode avisar que o arquivo veio da internet, porque ele não tem assinatura digital paga. O conteúdo está em [Instalar-NEXUS.cmd](Instalar-NEXUS.cmd) e [nexus.ps1](scripts/windows/nexus.ps1), para você conferir antes.
 

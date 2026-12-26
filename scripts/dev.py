@@ -3,15 +3,16 @@
 Se o .env aponta para as portas do modo sem Docker, inicia PostgreSQL e Redis locais.
 Caso contrário, usa o que o .env indicar (por exemplo, o docker-compose.yml).
 Com --demo, abre a empresa fictícia em um banco separado, só para leitura e sem IA.
-Com --open, pede a primeira conta, se faltar, e abre o navegador quando tudo estiver pronto.
+Com --desktop, quem abriu é o aplicativo: pede a primeira conta em uma janela e encerra quando a
+entrada se fecha.
 """
 
 import os
 import secrets
 import subprocess
 import sys
+import threading
 import time
-import webbrowser
 from pathlib import Path
 from typing import TYPE_CHECKING
 from urllib.parse import urlsplit
@@ -79,6 +80,7 @@ def stop_tree(process: "subprocess.Popen[bytes]") -> None:
         # terminate() deixaria órfãos os processos filhos do Next.
         subprocess.run(
             ["taskkill", "/T", "/F", "/PID", str(process.pid)],
+            stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             check=False,
@@ -127,24 +129,43 @@ def has_account(settings: "Settings") -> bool:
         engine.dispose()
 
 
-def create_first_account() -> None:
-    print(
-        "\nPrimeira vez por aqui. Crie a sua conta. A senha não aparece enquanto você digita.\n",
-        flush=True,
+def ask_for_account(stop: threading.Event) -> bool:
+    """Abre a janela da primeira conta. Falso se a pessoa desistir."""
+    form = subprocess.Popen(
+        [sys.executable, "-m", "scripts.first_account"], stdin=subprocess.DEVNULL
     )
-    command = [sys.executable, "-m", "backend.cli", "create-owner"]
-    for _ in range(5):
-        if subprocess.run(command, check=False).returncode == 0:
-            return
-        print("\nVamos tentar de novo.\n", flush=True)
-    raise SystemExit("A conta não foi criada. Abra a NEXUS de novo para tentar outra vez.")
+    while form.poll() is None:
+        if stop.wait(0.2):
+            stop_tree(form)
+    if form.returncode not in (0, 3):
+        raise SystemExit("A janela para criar a conta não abriu.")
+    return form.returncode == 0
+
+
+def stop_when_input_closes(stop: threading.Event) -> None:
+    def watch() -> None:
+        # Direto do sistema: a leitura do Python prenderia a entrada e quebraria a saída normal.
+        while os.read(0, 1):
+            pass
+        stop.set()
+
+    threading.Thread(target=watch, daemon=True).start()
+
+
+def run_step(*module: str) -> None:
+    command = [sys.executable, "-m", *module]
+    if subprocess.run(command, stdin=subprocess.DEVNULL, check=False).returncode != 0:
+        raise SystemExit(f"A preparação do banco falhou em: {' '.join(module)}")
 
 
 def main(argv: list[str] | None = None) -> int:
     from backend.core.config import get_settings
 
     options = sys.argv[1:] if argv is None else argv
-    demo, open_browser = "--demo" in options, "--open" in options
+    demo, desktop = "--demo" in options, "--desktop" in options
+    stop = threading.Event()
+    if desktop:
+        stop_when_input_closes(stop)
     os.chdir(ROOT)
     for port in (API_PORT, WEB_PORT):
         if is_listening(port):
@@ -174,33 +195,29 @@ def main(argv: list[str] | None = None) -> int:
             if emulator:
                 processes.append(emulator)
 
-        subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], check=True)
-        subprocess.run([sys.executable, "-m", "backend.cli", "sync-catalog"], check=True)
+        run_step("alembic", "upgrade", "head")
+        run_step("backend.cli", "sync-catalog")
         if demo:
-            subprocess.run([sys.executable, "-m", "backend.cli", "seed-demo"], check=True)
-        elif open_browser and not has_account(settings):
-            create_first_account()
+            run_step("backend.cli", "seed-demo")
+        elif desktop and not has_account(settings) and not ask_for_account(stop):
+            return 0
 
         api = [sys.executable, "-m", "uvicorn", "apps.api.main:app"]
         api += ["--host", "127.0.0.1", "--port", str(API_PORT)]
         # Conexões de acompanhamento ficam abertas; não esperar por elas ao encerrar.
         api += ["--timeout-graceful-shutdown", "3"]
-        processes.append(subprocess.Popen(api))
+        processes.append(subprocess.Popen(api, stdin=subprocess.DEVNULL))
         # O site consulta a API ao abrir: antes dela, mostraria a tela errada.
-        while not is_listening(API_PORT) and processes[-1].poll() is None:
+        while not is_listening(API_PORT) and processes[-1].poll() is None and not stop.is_set():
             time.sleep(0.2)
         web_dir = ROOT / "apps" / "web"
         next_bin = ROOT / "node_modules" / "next" / "dist" / "bin" / "next"
         web = ["node", str(next_bin), "dev", "--hostname", "127.0.0.1", "--port", str(WEB_PORT)]
-        processes.append(subprocess.Popen(web, cwd=web_dir))
+        processes.append(subprocess.Popen(web, cwd=web_dir, stdin=subprocess.DEVNULL))
         print(f"\nNEXUS AI: http://localhost:{WEB_PORT}  (Ctrl+C para parar)\n", flush=True)
-        while not is_listening(WEB_PORT) and processes[-1].poll() is None:
-            time.sleep(0.2)
-        if open_browser and is_listening(WEB_PORT):
-            webbrowser.open(f"http://localhost:{WEB_PORT}")
-
         while all(process.poll() is None for process in processes):
-            time.sleep(0.5)
+            if stop.wait(0.5):
+                return 0
         print("Um dos processos parou. Encerrando os demais.", file=sys.stderr)
         return 1
     except KeyboardInterrupt:
